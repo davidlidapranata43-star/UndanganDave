@@ -293,7 +293,7 @@
 
   <div id="sideDots" class="fixed right-2.5 top-1/2 -translate-y-1/2 z-30 flex flex-col gap-2 pointer-events-none" aria-hidden="true"></div>
 
-  <!-- Opening Cover with Guest Email Verification Gate -->
+  <!-- Opening Cover (Immediate Name Display + Silent Token/Email Lookup, No Email Input Gate) -->
   <div id="openingCover">
     <div class="w-full max-w-sm">
       <div class="scallop-top"></div>
@@ -310,34 +310,18 @@
         <p class="text-[10px] text-[#1B1B1B]/80 mt-1">
           You are warmly invited to board our celebration.
         </p>
-
-        <div id="emailGateBox" class="mt-4 text-left">
-          <label for="guestEmailInput" class="block text-[8px] font-semibold tracking-[0.22em] uppercase text-[#24476C] mb-1">
-            Invited Email Address
-          </label>
-          <input
-            id="guestEmailInput"
-            type="email"
-            placeholder="name@example.com"
-            class="w-full px-3.5 py-2.5 rounded-lg bg-[#FFFFFF] text-[#1B1B1B] placeholder-[#A8A9AD] border border-[#A8A9AD]/70 text-[12px] outline-none focus:border-[#24476C]"
-          />
-          <p id="emailGateError" class="hidden text-[9.5px] font-medium text-[#24476C] mt-1.5"></p>
-        </div>
+        <p id="tokenStatusNote" class="text-[9px] text-[#24476C] mt-3 min-h-[14px]"></p>
 
         <button
           id="openInvitationBtn"
           type="button"
-          class="pulse-ring mt-4 w-full py-3.5 rounded-full bg-[#0A122A] text-[#E6E8E6] text-[10px] font-semibold tracking-[0.26em] uppercase hover:bg-[#24476C] transition-colors flex items-center justify-center gap-2"
+          class="pulse-ring mt-2 w-full py-3.5 rounded-full bg-[#0A122A] text-[#E6E8E6] text-[10px] font-semibold tracking-[0.26em] uppercase hover:bg-[#24476C] transition-colors flex items-center justify-center gap-2"
         >
           <svg class="w-4 h-4 rotate-90" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
           </svg>
-          Verify & Open Invitation
+          Open Invitation
         </button>
-
-        <p class="text-[8px] tracking-[0.14em] text-[#24476C]/80 mt-4">
-          Personalize link: <span class="font-semibold">?email=guest@example.com</span>
-        </p>
       </div>
       <div class="scallop-bottom"></div>
     </div>
@@ -738,51 +722,52 @@
         }
       }
 
-      /* 1. PERSONALIZED ?to= / ?email= / ?token= URL PARAMETERS */
+      /* 1. PERSONALIZED ?to= / ?token= / ?email= (NO EMAIL INPUT GATE) */
       const params = new URLSearchParams(window.location.search);
-      const rawTo = params.get("to");
-      const rawEmail = params.get("email");
-      const rawToken = params.get("token") ? params.get("token").trim() : "";
-      let verifiedGuestEmail = rawEmail ? rawEmail.trim().toLowerCase() : "";
-      let verifiedByToken = false;
-      let guestDisplay = rawTo && rawTo.trim() ? rawTo.trim() : INVITATION_CONFIG.defaultGuest;
+      const rawTo = (params.get("to") || "").trim();
+      const rawToken = (params.get("token") || "").trim();
+      const rawEmail = (params.get("email") || "").trim().toLowerCase();
+
+      let verifiedGuestEmail = rawEmail;
+      let guestDisplay = rawTo || INVITATION_CONFIG.defaultGuest;
+
       const coverGuestEl = document.getElementById("coverGuestName");
       const ticketPassengerEl = document.getElementById("ticketPassengerName");
       const guestNameInput = document.getElementById("guestName");
-      const guestEmailInput = document.getElementById("guestEmailInput");
-      const emailGateBox = document.getElementById("emailGateBox");
+      const tokenStatusNote = document.getElementById("tokenStatusNote");
       const openingCover = document.getElementById("openingCover");
       const openBtn = document.getElementById("openInvitationBtn");
-      const emailGateError = document.getElementById("emailGateError");
-      if (guestEmailInput && verifiedGuestEmail) guestEmailInput.value = verifiedGuestEmail;
-      if (coverGuestEl) coverGuestEl.textContent = guestDisplay;
-      if (ticketPassengerEl) ticketPassengerEl.textContent = guestDisplay;
-      if (guestNameInput && rawTo && rawTo.trim()) guestNameInput.value = guestDisplay;
 
-      if (rawToken && INVITATION_CONFIG.googleScriptUrl) {
-        if (emailGateBox) emailGateBox.classList.add("hidden");
-        fetch(`${INVITATION_CONFIG.googleScriptUrl}?action=verify&token=${encodeURIComponent(rawToken)}`)
+      function setGuestName(name) {
+        if (!name) return;
+        guestDisplay = name;
+        if (coverGuestEl) coverGuestEl.textContent = guestDisplay;
+        if (ticketPassengerEl) ticketPassengerEl.textContent = guestDisplay;
+        if (guestNameInput) guestNameInput.value = guestDisplay;
+      }
+
+      setGuestName(guestDisplay);
+
+      if (INVITATION_CONFIG.googleScriptUrl && (rawToken || rawEmail)) {
+        const query = rawToken
+          ? `action=verify&token=${encodeURIComponent(rawToken)}`
+          : `action=verify&email=${encodeURIComponent(rawEmail)}`;
+
+        if (tokenStatusNote) tokenStatusNote.textContent = "Personalizing your pass...";
+        fetch(`${INVITATION_CONFIG.googleScriptUrl}?${query}`)
           .then((r) => r.json())
           .then((data) => {
             if (data && data.ok) {
               const g = data.guest || data;
-              verifiedByToken = true;
-              verifiedGuestEmail = g.email || "";
-              guestDisplay = g.name || guestDisplay;
-              if (coverGuestEl) coverGuestEl.textContent = guestDisplay;
-              if (ticketPassengerEl) ticketPassengerEl.textContent = guestDisplay;
-              if (guestNameInput) guestNameInput.value = guestDisplay;
-              if (openBtn) openBtn.innerHTML = openBtn.innerHTML.replace("Verify & Open Invitation", "Open Invitation");
-            } else {
-              if (emailGateBox) emailGateBox.classList.remove("hidden");
-              if (emailGateError) {
-                emailGateError.textContent = (data && data.error) || "Invalid invite link. Please enter your email.";
-                emailGateError.classList.remove("hidden");
-              }
+              verifiedGuestEmail = (g.email || verifiedGuestEmail || "").toLowerCase();
+              setGuestName(g.name || guestDisplay);
+              if (tokenStatusNote) tokenStatusNote.textContent = "Invitation verified";
+            } else if (tokenStatusNote) {
+              tokenStatusNote.textContent = "";
             }
           })
           .catch(() => {
-            if (emailGateBox) emailGateBox.classList.remove("hidden");
+            if (tokenStatusNote) tokenStatusNote.textContent = "";
           });
       }
 
@@ -964,14 +949,10 @@
         try { localStorage.setItem(WISHES_KEY, JSON.stringify(list)); } catch (e) {}
       }
       function escapeHtml(str) {
-  return String(str).replace(/[&<>"']/g, (c) => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  }[c]));
-}
+        return String(str).replace(/[&<>"']/g, (c) => ({
+          "&": "&", "<": "<", ">": ">", '"': """, "'": "'"
+        }[c]));
+      }
 
       let wishes = loadWishes();
       const guestbookList = document.getElementById("guestbookList");
@@ -1120,67 +1101,13 @@
         musicBtn.addEventListener("click", () => { isPlaying ? stopMusic() : startMusic(); });
       }
 
-      /* 8. OPENING COVER + EMAIL VERIFICATION GATE */
-      openBtn.addEventListener("click", async () => {
-        if (verifiedByToken) {
+      /* 8. DIRECT OPEN (TOKEN / EMAIL ALREADY RESOLVED IN BACKGROUND) */
+      if (openBtn && openingCover) {
+        openBtn.addEventListener("click", () => {
           openingCover.classList.add("is-open");
           startMusic();
-          return;
-        }
-
-        const enteredEmail = guestEmailInput ? guestEmailInput.value.trim().toLowerCase() : "";
-
-        if (INVITATION_CONFIG.googleScriptUrl) {
-          if (!enteredEmail) {
-            if (emailGateError) {
-              emailGateError.textContent = "Please enter the email address from your invitation.";
-              emailGateError.classList.remove("hidden");
-            }
-            return;
-          }
-          if (emailGateError) emailGateError.classList.add("hidden");
-          const prevText = openBtn.textContent;
-          openBtn.disabled = true;
-          openBtn.textContent = "Verifying...";
-
-          try {
-            const resp = await fetch(
-              `${INVITATION_CONFIG.googleScriptUrl}?action=verify&email=${encodeURIComponent(enteredEmail)}`
-            );
-            const data = await resp.json();
-            if (!data || !data.ok) {
-              if (emailGateError) {
-                emailGateError.textContent = (data && data.error) || "This email is not on our guest list.";
-                emailGateError.classList.remove("hidden");
-              }
-              openBtn.disabled = false;
-              openBtn.textContent = prevText;
-              return;
-            }
-            const g = data.guest || data;
-            verifiedGuestEmail = g.email || enteredEmail;
-            guestDisplay = g.name || guestDisplay;
-            if (coverGuestEl) coverGuestEl.textContent = guestDisplay;
-            if (ticketPassengerEl) ticketPassengerEl.textContent = guestDisplay;
-            if (guestNameInput) guestNameInput.value = guestDisplay;
-          } catch (err) {
-            if (emailGateError) {
-              emailGateError.textContent = "Unable to verify right now. Please try again.";
-              emailGateError.classList.remove("hidden");
-            }
-            openBtn.disabled = false;
-            openBtn.textContent = prevText;
-            return;
-          }
-          openBtn.disabled = false;
-          openBtn.textContent = prevText;
-        } else if (enteredEmail) {
-          verifiedGuestEmail = enteredEmail;
-        }
-
-        openingCover.classList.add("is-open");
-        startMusic();
-      });
+        });
+      }
     })();
   </script>
 </body>
