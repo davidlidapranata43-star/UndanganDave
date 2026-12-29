@@ -17,7 +17,7 @@
       --stardust: #E6E8E6;
     }
 
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
 
     html, body {
       margin: 0;
@@ -615,7 +615,7 @@
     </svg>
   </button>
 
-  <div id="lightboxModal" class="hidden fixed inset-0 z-70 bg-[#0A122A]/95 items-center justify-center p-4">
+  <div id="lightboxModal" class="hidden fixed inset-0 z-[70] bg-[#0A122A]/95 items-center justify-center p-4">
     <button id="closeLightboxBtn" type="button" class="absolute top-5 right-5 text-[#E6E8E6] text-2xl font-light">×</button>
     <img id="lightboxImg" src="" alt="Enlarged photo" class="max-h-[82vh] max-w-full rounded-xl object-contain shadow-2xl" />
   </div>
@@ -745,7 +745,8 @@
           if (guestNameInput) guestNameInput.value = guestDisplay;
         }
         if (email) guestEmail = email;
-        if (status && String(status).toLowerCase() === "declined") {
+        const normalizedStatus = String(status || "").trim().toLowerCase();
+        if (normalizedStatus === "declined" || normalizedStatus === "no") {
           attendance = "no";
           guestCount = 0;
         } else if (Number(count) >= 1) {
@@ -954,7 +955,11 @@
       }
       function escapeHtml(str) {
         return String(str).replace(/[&<>"']/g, (c) => ({
-          "&": "&", "<": "<", ">": ">", '"': """, "'": "'"
+          "&": "&",
+          "<": "<",
+          ">": ">",
+          '"': """,
+          "'": "'"
         }[c]));
       }
 
@@ -1011,45 +1016,48 @@
       countBtns.forEach((btn) => btn.addEventListener("click", () => { guestCount = Math.min(2, Number(btn.dataset.count) || 1); syncRsvpButtons(); }));
       syncRsvpButtons();
 
-      document.getElementById("rsvpForm").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const name = (document.getElementById("guestName").value || "").trim();
-        const wish = (document.getElementById("guestWish").value || "").trim();
-        if (!name) return;
+      const rsvpForm = document.getElementById("rsvpForm");
+      if (rsvpForm) {
+        rsvpForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const name = (document.getElementById("guestName").value || "").trim();
+          const wish = (document.getElementById("guestWish").value || "").trim();
+          if (!name) return;
 
-        const payload = {
-          name,
-          email: guestEmail,
-          token: guestToken,
-          attendance: attendance === "yes" ? "Attending" : "Declined",
-          guestCount: attendance === "yes" ? guestCount : 0,
-          wish
-        };
+          const payload = {
+            name,
+            email: guestEmail,
+            token: guestToken,
+            attendance: attendance === "yes" ? "Attending" : "Declined",
+            guestCount: attendance === "yes" ? guestCount : 0,
+            wish
+          };
 
-        wishes.unshift(payload);
-        saveWishes(wishes);
-        renderWishes();
+          wishes.unshift(payload);
+          saveWishes(wishes);
+          renderWishes();
 
-        if (INVITATION_CONFIG.googleScriptUrl) {
-          try {
-            await fetch(INVITATION_CONFIG.googleScriptUrl, {
-              method: "POST",
-              mode: "no-cors",
-              headers: { "Content-Type": "text/plain;charset=utf-8" },
-              body: JSON.stringify(payload)
-            });
-          } catch (err) {}
-        }
+          if (INVITATION_CONFIG.googleScriptUrl) {
+            try {
+              await fetch(INVITATION_CONFIG.googleScriptUrl, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify(payload)
+              });
+            } catch (err) {}
+          }
 
-        e.target.reset();
-        if (guestNameInput && guestDisplay && guestDisplay !== INVITATION_CONFIG.defaultGuest) {
-          guestNameInput.value = guestDisplay;
-        }
-        attendance = "yes";
-        guestCount = 1;
-        syncRsvpButtons();
-        showToast("RSVP Confirmed!");
-      });
+          e.target.reset();
+          if (guestNameInput && guestDisplay && guestDisplay !== INVITATION_CONFIG.defaultGuest) {
+            guestNameInput.value = guestDisplay;
+          }
+          attendance = "yes";
+          guestCount = 1;
+          syncRsvpButtons();
+          showToast("RSVP Confirmed!");
+        });
+      }
 
       /* 7. BACKGROUND MUSIC */
       const bgMusic = document.getElementById("bgMusic");
@@ -1101,10 +1109,12 @@
       }
 
       /* 8. DIRECT TOKEN OPEN */
-      openBtn.addEventListener("click", () => {
-        openingCover.classList.add("is-open");
-        startMusic();
-      });
+      if (openBtn && openingCover) {
+        openBtn.addEventListener("click", () => {
+          openingCover.classList.add("is-open");
+          startMusic();
+        });
+      }
     })();
   </script>
 </body>
