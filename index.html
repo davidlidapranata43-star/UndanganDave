@@ -964,10 +964,14 @@
         try { localStorage.setItem(WISHES_KEY, JSON.stringify(list)); } catch (e) {}
       }
       function escapeHtml(str) {
-        return String(str).replace(/[&<>"']/g, (c) => ({
-          "&": "&", "<": "<", ">": ">", '"': """, "'": "'"
-        }[c]));
-      }
+  return String(str).replace(/[&<>"']/g, (c) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[c]));
+}
 
       let wishes = loadWishes();
       const guestbookList = document.getElementById("guestbookList");
