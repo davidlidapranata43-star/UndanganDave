@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>David & Efvlint — Wedding Boarding Pass</title>
+  <title>David &amp; Efvlint — Wedding Boarding Pass</title>
+  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cormorant Garamond & Montserrat -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -53,7 +55,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 3.5rem 1rem 2.5rem;
+      padding: 3.75rem 1rem 2.5rem;
       position: relative;
       opacity: 0.35;
       transform: scale(0.96);
@@ -178,28 +180,72 @@
     .heart-pulse { animation: heartbeat 1.5s ease-in-out infinite; }
 
     @keyframes pulseRing {
-      0% { box-shadow: 0 0 0 0 rgba(36,71,108,0.55); }
-      70% { box-shadow: 0 0 0 12px rgba(36,71,108,0); }
-      100% { box-shadow: 0 0 0 0 rgba(36,71,108,0); }
+      0% { box-shadow: 0 0 0 0 rgba(230,232,230,0.45); }
+      70% { box-shadow: 0 0 0 12px rgba(230,232,230,0); }
+      100% { box-shadow: 0 0 0 0 rgba(230,232,230,0); }
     }
     .pulse-ring { animation: pulseRing 2.2s infinite; }
 
-    /* Opening Cover Slide */
+    /* Opening Cover Slide (Full-bleed blurred couple photo) */
     #openingCover {
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: rgba(10,18,42,0.97);
+      background: #0A122A;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 1.25rem;
+      padding: 1.5rem;
+      overflow: hidden;
       transition: transform 0.75s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.65s ease;
     }
     #openingCover.is-open {
       transform: translateY(-100%);
       opacity: 0;
       pointer-events: none;
+    }
+    .cover-photo-bg {
+      position: absolute;
+      inset: -28px;
+      width: calc(100% + 56px);
+      height: calc(100% + 56px);
+      object-fit: cover;
+      filter: blur(12px) brightness(0.68) saturate(0.95);
+      transform: scale(1.06);
+    }
+
+    /* Compact Journey Detail Popover (non-full-screen, click outside to close) */
+    #journeyPopoverBackdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 65;
+      background: rgba(10, 18, 42, 0.42);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+    #journeyPopoverBackdrop.is-open {
+      display: flex;
+    }
+    #journeyPopoverCard {
+      width: 100%;
+      max-width: 22rem;
+      max-height: 70vh;
+      overflow-y: auto;
+      border-radius: 1rem;
+      background: #E6E8E6;
+      color: #1B1B1B;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(168, 169, 173, 0.55);
+      transform: translateY(10px) scale(0.97);
+      opacity: 0;
+      transition: transform 0.22s ease, opacity 0.22s ease;
+    }
+    #journeyPopoverBackdrop.is-open #journeyPopoverCard {
+      transform: translateY(0) scale(1);
+      opacity: 1;
     }
 
     /* Borderless horizontal gallery */
@@ -261,25 +307,29 @@
   </style>
 </head>
 <body>
+  <!-- Background Audio Element -->
   <audio id="bgMusic" loop preload="none">
     <source id="bgMusicSource" src="" type="audio/mpeg" />
   </audio>
 
+  <!-- Ambient Clouds & Stardust Layers -->
   <div class="cloud-band" aria-hidden="true">
     <div class="cloud" style="top:12%;"></div>
     <div class="cloud c2"></div>
   </div>
   <div id="stardustLayer" aria-hidden="true"></div>
 
+  <!-- Toast Notification Banner -->
   <div id="toastBanner" class="px-4 py-2 rounded-full bg-[#E6E8E6] text-[#0A122A] text-[10px] font-semibold tracking-[0.18em] uppercase shadow-xl">
     Copied!
   </div>
 
+  <!-- Top Flight Progress Header -->
   <header class="fixed top-0 left-0 right-0 z-40 px-4 pt-3 pb-2 bg-gradient-to-b from-[#0A122A] via-[#0A122A]/85 to-transparent pointer-events-none">
     <div class="max-w-md mx-auto">
       <div class="flex items-center justify-between text-[8px] tracking-[0.22em] uppercase text-[#A8A9AD] mb-1">
         <span>HOME</span>
-        <span id="slideCounterLabel" class="text-[#E6E8E6] font-semibold">1 / 8</span>
+        <span id="slideCounterLabel" class="text-[#E6E8E6] font-semibold">1 / 9</span>
         <span>GLASSHOUSE</span>
       </div>
       <div class="relative h-[2px] bg-[#A8A9AD]/25 rounded-full">
@@ -291,61 +341,58 @@
     </div>
   </header>
 
+  <!-- Right Side Navigation Dots -->
   <div id="sideDots" class="fixed right-2.5 top-1/2 -translate-y-1/2 z-30 flex flex-col gap-2 pointer-events-none" aria-hidden="true"></div>
 
-  <!-- Opening Cover with Guest Email Verification Gate -->
-  <div id="openingCover">
-    <div class="w-full max-w-sm">
-      <div class="scallop-top"></div>
-      <div class="bg-[#E6E8E6] text-[#1B1B1B] px-6 py-7 text-center shadow-2xl">
-        <p class="text-[9px] tracking-[0.3em] uppercase text-[#24476C] font-semibold">Boarding Pass Invitation</p>
-        <h1 class="font-serif-luxury text-4xl font-semibold tracking-wide text-[#0A122A] mt-2 leading-none">
-          <span id="coverBride">DAVID</span>
-          <span class="block text-xl italic font-normal text-[#24476C] my-0.5">&</span>
-          <span id="coverGroom">EFVLINT</span>
-        </h1>
-        <div class="w-12 h-[1px] bg-[#A8A9AD] mx-auto my-4"></div>
-        <p class="text-[8px] tracking-[0.25em] uppercase text-[#24476C] font-semibold">Dear Passenger,</p>
-        <p id="coverGuestName" class="font-serif-luxury text-2xl font-semibold text-[#0A122A] mt-0.5">Valued Guest</p>
-        <p class="text-[10px] text-[#1B1B1B]/80 mt-1">
-          You are warmly invited to board our celebration.
-        </p>
+  <!-- Opening Cover: Full-Bleed Blurred Couple Photo + Welcoming Message -->
+  <div id="openingCover" role="dialog" aria-modal="true" aria-label="Wedding Invitation Cover">
+    <img
+      id="coverBgPhoto"
+      class="cover-photo-bg"
+      src="https://placehold.co/900x1400/24476C/E6E8E6?text=DAVID+%26+EFVLINT"
+      alt="David and Efvlint"
+      onerror="this.src='https://placehold.co/900x1400/0A122A/E6E8E6?text=DAVID+%26+EFVLINT';"
+    />
+    <div class="absolute inset-0 bg-gradient-to-b from-[#0A122A]/75 via-[#0A122A]/60 to-[#0A122A]/90 pointer-events-none"></div>
 
-        <div id="emailGateBox" class="mt-4 text-left">
-          <label for="guestEmailInput" class="block text-[8px] font-semibold tracking-[0.22em] uppercase text-[#24476C] mb-1">
-            Invited Email Address
-          </label>
-          <input
-            id="guestEmailInput"
-            type="email"
-            placeholder="name@example.com"
-            class="w-full px-3.5 py-2.5 rounded-lg bg-[#FFFFFF] text-[#1B1B1B] placeholder-[#A8A9AD] border border-[#A8A9AD]/70 text-[12px] outline-none focus:border-[#24476C]"
-          />
-          <p id="emailGateError" class="hidden text-[9.5px] font-medium text-[#24476C] mt-1.5"></p>
-        </div>
+    <div class="relative z-10 w-full max-w-sm text-center px-2">
+      <p class="text-[9px] tracking-[0.34em] uppercase text-[#A8A9AD] font-semibold">
+        Boarding Pass Invitation
+      </p>
+      <h1 class="font-serif-luxury text-5xl sm:text-6xl font-semibold tracking-wide text-[#E6E8E6] mt-2 leading-none">
+        <span id="coverBride">DAVID</span>
+        <span class="block text-2xl italic font-normal text-[#A8A9AD] my-1">&amp;</span>
+        <span id="coverGroom">EFVLINT</span>
+      </h1>
 
-        <button
-          id="openInvitationBtn"
-          type="button"
-          class="pulse-ring mt-4 w-full py-3.5 rounded-full bg-[#0A122A] text-[#E6E8E6] text-[10px] font-semibold tracking-[0.26em] uppercase hover:bg-[#24476C] transition-colors flex items-center justify-center gap-2"
-        >
-          <svg class="w-4 h-4 rotate-90" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
-          </svg>
-          Verify & Open Invitation
-        </button>
+      <div class="w-12 h-[1px] bg-[#E6E8E6]/45 mx-auto my-5"></div>
 
-        <p class="text-[8px] tracking-[0.14em] text-[#24476C]/80 mt-4">
-          Personalize link: <span class="font-semibold">?email=guest@example.com</span>
-        </p>
-      </div>
-      <div class="scallop-bottom"></div>
+      <p class="text-[9px] tracking-[0.26em] uppercase text-[#A8A9AD] font-semibold">
+        Warmest Welcome To
+      </p>
+      <p id="coverGuestName" class="font-serif-luxury text-3xl sm:text-4xl font-semibold text-[#E6E8E6] mt-1">
+        Valued Guest
+      </p>
+      <p class="text-[11px] text-[#E6E8E6]/85 mt-2 leading-relaxed">
+        You are warmly invited to board our celebration in Jakarta.
+      </p>
+
+      <button
+        id="openInvitationBtn"
+        type="button"
+        class="pulse-ring mt-6 w-full py-3.5 rounded-full bg-[#E6E8E6] text-[#0A122A] text-[10px] font-semibold tracking-[0.26em] uppercase hover:bg-white transition-colors flex items-center justify-center gap-2 shadow-2xl"
+      >
+        <svg class="w-4 h-4 rotate-90" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+        </svg>
+        <span id="openBtnLabel">Open Invitation</span>
+      </button>
     </div>
   </div>
 
-  <!-- Main 8-Slide Scroll-Snap Deck -->
+  <!-- Main 9-Slide Scroll-Snap Deck -->
   <main id="deckContainer" class="deck-container">
-    <!-- SLIDE 1 -->
+    <!-- SLIDE 1: BOARDING PASS -->
     <section class="deck-slide is-active" data-slide="0">
       <div class="w-full max-w-sm">
         <div class="scallop-top"></div>
@@ -416,20 +463,90 @@
       </div>
     </section>
 
-    <!-- SLIDE 2 -->
+    <!-- SLIDE 2: MEET THE COUPLE (Highlighted photo, names & IG only) -->
     <section class="deck-slide" data-slide="1">
+      <div class="w-full max-w-sm">
+        <div class="scallop-top"></div>
+        <div class="bg-[#E6E8E6] text-[#1B1B1B] px-4 py-5 text-center shadow-2xl">
+          <p class="text-[9px] tracking-[0.28em] uppercase text-[#24476C] font-semibold">Meet The Couple</p>
+          <h2 class="font-serif-luxury text-4xl text-[#0A122A] mt-0.5 leading-tight">Bride &amp; Groom</h2>
+
+          <div class="mt-3.5 rounded-2xl overflow-hidden aspect-[3/4] max-h-[46dvh] w-full bg-[#0A122A] shadow-lg">
+            <img
+              id="coupleIntroPhoto"
+              src="https://placehold.co/800x1066/24476C/E6E8E6?text=David+%26+Efvlint"
+              alt="David Linda Lidapranata and Efvlint"
+              class="w-full h-full object-cover"
+              onerror="this.src='https://placehold.co/800x1066/0A122A/E6E8E6?text=David+%26+Efvlint';"
+            />
+          </div>
+
+          <div class="grid grid-cols-1 gap-2.5 mt-3.5 text-left">
+            <div class="rounded-xl bg-[#0A122A]/5 border border-[#A8A9AD]/50 px-3.5 py-2.5 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <p class="text-[7px] uppercase tracking-[0.22em] text-[#24476C] font-semibold">The Groom</p>
+                <h3 id="groomFullName" class="font-serif-luxury text-xl font-semibold text-[#0A122A] leading-tight truncate">
+                  David Linda Lidapranata
+                </h3>
+              </div>
+              <a
+                id="groomIgLink"
+                href="https://instagram.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#0A122A] text-[#E6E8E6] text-[8.5px] font-semibold tracking-[0.14em] uppercase hover:bg-[#24476C] transition-colors"
+              >
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5"/>
+                  <circle cx="12" cy="12" r="4"/>
+                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+                </svg>
+                IG
+              </a>
+            </div>
+
+            <div class="rounded-xl bg-[#0A122A]/5 border border-[#A8A9AD]/50 px-3.5 py-2.5 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <p class="text-[7px] uppercase tracking-[0.22em] text-[#24476C] font-semibold">The Bride</p>
+                <h3 id="brideFullName" class="font-serif-luxury text-xl font-semibold text-[#0A122A] leading-tight truncate">
+                  Efvlint
+                </h3>
+              </div>
+              <a
+                id="brideIgLink"
+                href="https://instagram.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#0A122A] text-[#E6E8E6] text-[8.5px] font-semibold tracking-[0.14em] uppercase hover:bg-[#24476C] transition-colors"
+              >
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5"/>
+                  <circle cx="12" cy="12" r="4"/>
+                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+                </svg>
+                IG
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="scallop-bottom"></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: OUR JOURNEY (text-focused detail popover, no images) -->
+    <section class="deck-slide" data-slide="2">
       <div class="w-full max-w-sm text-center">
         <p class="text-[9px] tracking-[0.28em] uppercase text-[#A8A9AD] font-semibold">Our Journey</p>
-        <h2 class="font-serif-luxury text-4xl text-[#E6E8E6] mt-1">Dear Friends & Family</h2>
+        <h2 class="font-serif-luxury text-4xl text-[#E6E8E6] mt-1">Dear Friends &amp; Family</h2>
         <p class="text-[11px] text-[#E6E8E6]/80 mt-2 leading-relaxed">
-          We are thrilled to invite you to join us as we embark on the greatest adventure of our lives.
+          We are thrilled to invite you to join us as we embark on the greatest adventure of our lives. Tap any chapter to read our story.
         </p>
         <div id="storyGrid" class="grid grid-cols-1 gap-2.5 mt-5 text-left"></div>
       </div>
     </section>
 
-    <!-- SLIDE 3 -->
-    <section class="deck-slide" data-slide="2">
+    <!-- SLIDE 4: SAVE THE DATE + COUNTDOWN + VENUE -->
+    <section class="deck-slide" data-slide="3">
       <div class="w-full max-w-sm">
         <div class="scallop-top"></div>
         <div class="bg-[#E6E8E6] text-[#1B1B1B] px-5 py-6 text-center shadow-2xl">
@@ -467,10 +584,10 @@
               Jl. Ampera Raya No. 145, Cilandak Timur, Jakarta Selatan
             </p>
             <div class="grid grid-cols-2 gap-2 mt-4">
-              <a id="mapLinkBtn" href="https://maps.google.com" target="_blank" rel="noopener" class="py-2.5 rounded-full bg-[#0A122A] text-[#E6E8E6] text-[9px] font-semibold tracking-[0.18em] uppercase hover:bg-[#24476C] transition-colors">
+              <a id="mapLinkBtn" href="https://maps.google.com" target="_blank" rel="noopener noreferrer" class="py-2.5 rounded-full bg-[#0A122A] text-[#E6E8E6] text-[9px] font-semibold tracking-[0.18em] uppercase hover:bg-[#24476C] transition-colors">
                 Open Map
               </a>
-              <a id="calLinkBtn" href="https://calendar.google.com" target="_blank" rel="noopener" class="py-2.5 rounded-full border border-[#24476C] text-[#24476C] text-[9px] font-semibold tracking-[0.18em] uppercase hover:bg-[#24476C] hover:text-[#E6E8E6] transition-colors">
+              <a id="calLinkBtn" href="https://calendar.google.com" target="_blank" rel="noopener noreferrer" class="py-2.5 rounded-full border border-[#24476C] text-[#24476C] text-[9px] font-semibold tracking-[0.18em] uppercase hover:bg-[#24476C] hover:text-[#E6E8E6] transition-colors">
                 Add Calendar
               </a>
             </div>
@@ -480,8 +597,8 @@
       </div>
     </section>
 
-    <!-- SLIDE 4 -->
-    <section class="deck-slide" data-slide="3">
+    <!-- SLIDE 5: TIMELINE -->
+    <section class="deck-slide" data-slide="4">
       <div class="w-full max-w-sm">
         <div class="text-center mb-5">
           <p class="text-[9px] tracking-[0.28em] uppercase text-[#A8A9AD] font-semibold">Flight Schedule</p>
@@ -498,8 +615,8 @@
       </div>
     </section>
 
-    <!-- SLIDE 5 -->
-    <section class="deck-slide" data-slide="4">
+    <!-- SLIDE 6: DRESS CODE -->
+    <section class="deck-slide" data-slide="5">
       <div class="w-full max-w-sm">
         <div class="scallop-top"></div>
         <div class="bg-[#E6E8E6] text-[#1B1B1B] px-6 py-7 text-center shadow-2xl">
@@ -536,21 +653,21 @@
       </div>
     </section>
 
-    <!-- SLIDE 6 -->
-    <section class="deck-slide px-0" data-slide="5">
+    <!-- SLIDE 7: GALLERY (5 Photos, Seamless Infinite Rolling Loop) -->
+    <section class="deck-slide px-0" data-slide="6">
       <div class="w-full">
         <div class="text-center px-4 mb-3">
           <p class="text-[9px] tracking-[0.28em] uppercase text-[#A8A9AD] font-semibold">Moments</p>
           <h2 class="font-serif-luxury text-4xl text-[#E6E8E6] mt-0.5">Our Gallery</h2>
-          <p class="text-[9px] tracking-[0.18em] uppercase text-[#A8A9AD]/80 mt-1">Swipe sideways · Tap to enlarge</p>
+          <p class="text-[9px] tracking-[0.18em] uppercase text-[#A8A9AD]/80 mt-1">Auto-rolling · Swipe anytime · Tap to enlarge</p>
         </div>
         <div id="galleryTrack" class="gallery-track"></div>
         <div id="galleryDots" class="flex items-center justify-center gap-1.5 mt-2"></div>
       </div>
     </section>
 
-    <!-- SLIDE 7 -->
-    <section class="deck-slide" data-slide="6">
+    <!-- SLIDE 8: GIFT & RSVP -->
+    <section class="deck-slide" data-slide="7">
       <div class="w-full max-w-sm space-y-3">
         <div class="rounded-2xl bg-[#24476C]/35 border border-[#E6E8E6]/20 overflow-hidden backdrop-blur-sm">
           <button id="toggleGiftBtn" type="button" class="w-full px-4 py-3 flex items-center justify-between text-left">
@@ -573,7 +690,7 @@
 
         <div class="rounded-2xl bg-[#24476C]/55 border border-[#E6E8E6]/25 px-4 py-4 backdrop-blur-sm">
           <div class="text-center mb-3">
-            <h2 class="font-serif-luxury text-3xl text-[#E6E8E6] leading-none">RSVP & Wishes</h2>
+            <h2 class="font-serif-luxury text-3xl text-[#E6E8E6] leading-none">RSVP &amp; Wishes</h2>
             <p class="text-[9px] text-[#E6E8E6]/80 mt-1">We have reserved up to 2 seats per invitation.</p>
           </div>
 
@@ -601,7 +718,7 @@
             <textarea id="guestWish" rows="2" placeholder="Write your wishes for us..." class="w-full px-3 py-2 rounded-lg bg-[#E6E8E6] text-[#1B1B1B] placeholder-[#A8A9AD] text-[11px] outline-none resize-none"></textarea>
 
             <button type="submit" class="w-full py-2.5 rounded-full bg-[#0A122A] text-[#E6E8E6] text-[10px] font-semibold tracking-[0.22em] uppercase hover:bg-[#1B1B1B] transition-colors">
-              Confirm & Send
+              Confirm &amp; Send
             </button>
           </form>
 
@@ -610,8 +727,8 @@
       </div>
     </section>
 
-    <!-- SLIDE 8 -->
-    <section class="deck-slide overflow-hidden" data-slide="7">
+    <!-- SLIDE 9: THANK YOU FINALE -->
+    <section class="deck-slide overflow-hidden" data-slide="8">
       <img id="thankYouBgImg" src="https://placehold.co/900x1400/24476C/E6E8E6?text=DAVID+%26+EFVLINT" alt="David and Efvlint" class="absolute inset-0 w-full h-full object-cover opacity-35" />
       <div class="absolute inset-0 bg-gradient-to-t from-[#0A122A] via-[#0A122A]/55 to-[#0A122A]"></div>
 
@@ -622,29 +739,63 @@
           We cannot wait to celebrate this unforgettable milestone together with you.
         </p>
         <div class="w-12 h-[1px] bg-[#A8A9AD] mx-auto my-5"></div>
-        <p id="finaleCouple" class="font-serif-luxury text-3xl text-[#E6E8E6]">David & Efvlint</p>
+        <p id="finaleCouple" class="font-serif-luxury text-3xl text-[#E6E8E6]">DAVID &amp; EFVLINT</p>
         <p id="finaleDate" class="text-[9px] tracking-[0.26em] uppercase text-[#A8A9AD] mt-1">18.07.2026</p>
       </div>
     </section>
   </main>
 
+  <!-- Compact Journey Popover (text-focused, click outside to close) -->
+  <div id="journeyPopoverBackdrop" role="dialog" aria-modal="true" aria-labelledby="popoverTitle">
+    <div id="journeyPopoverCard" class="p-5">
+      <div class="flex items-center justify-between gap-2 border-b border-[#A8A9AD]/45 pb-2.5">
+        <div>
+          <p id="popoverYear" class="text-[8.5px] font-semibold tracking-[0.24em] uppercase text-[#24476C]">2021</p>
+          <h3 id="popoverTitle" class="font-serif-luxury text-3xl font-semibold text-[#0A122A] leading-tight">First Encounter</h3>
+        </div>
+        <button id="closePopoverBtn" type="button" aria-label="Close detail" class="w-7 h-7 rounded-full bg-[#0A122A]/10 text-[#0A122A] text-sm font-semibold flex items-center justify-center hover:bg-[#0A122A]/20">
+          ×
+        </button>
+      </div>
+
+      <p id="popoverSummary" class="text-[12px] font-semibold text-[#24476C] mt-3.5 leading-snug"></p>
+      <p id="popoverDetail" class="text-[12px] text-[#1B1B1B]/90 mt-2.5 leading-relaxed whitespace-pre-line"></p>
+      <p class="text-[8.5px] tracking-[0.16em] uppercase text-[#24476C]/75 mt-5 pt-2 border-t border-[#A8A9AD]/30 text-center">
+        Tap outside to close
+      </p>
+    </div>
+  </div>
+
+  <!-- Floating Music Button -->
   <button id="musicBtn" type="button" aria-label="Toggle music" class="fixed bottom-4 left-4 z-40 w-11 h-11 rounded-full bg-[#E6E8E6] text-[#0A122A] shadow-xl flex items-center justify-center border-2 border-[#24476C]">
     <svg id="musicVinylIcon" class="w-5 h-5 vinyl-spin vinyl-paused" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 13a3 3 0 1 1 3-3 3 3 0 0 1-3 3z"/>
     </svg>
   </button>
 
+  <!-- Gallery Lightbox Modal -->
   <div id="lightboxModal" class="hidden fixed inset-0 z-[70] bg-[#0A122A]/95 items-center justify-center p-4">
-    <button id="closeLightboxBtn" type="button" class="absolute top-5 right-5 text-[#E6E8E6] text-2xl font-light">×</button>
+    <button id="closeLightboxBtn" type="button" aria-label="Close photo" class="absolute top-5 right-5 text-[#E6E8E6] text-2xl font-light">×</button>
     <img id="lightboxImg" src="" alt="Enlarged photo" class="max-h-[82vh] max-w-full rounded-xl object-contain shadow-2xl" />
   </div>
 
   <script>
+    /**
+     * Central configuration for the Wedding Boarding Pass invitation.
+     * For live preview, googleScriptUrl is left empty so clicking
+     * "Verify & Open Invitation" enters immediately.
+     */
     const INVITATION_CONFIG = {
-      brideName: "DAVID",
-      groomName: "EFVLINT",
+      brideName: "EFVLINT",
+      groomName: "DAVID",
+      groomFullName: "David Linda Lidapranata",
+      brideFullName: "Efvlint",
+      groomInstagram: "https://instagram.com",
+      brideInstagram: "https://instagram.com",
+      coverPhoto: "https://placehold.co/900x1400/24476C/E6E8E6?text=DAVID+%26+EFVLINT",
+      couplePhoto: "https://placehold.co/800x1066/24476C/E6E8E6?text=David+%26+Efvlint",
       defaultGuest: "Valued Guest",
-      googleScriptUrl: "https://script.google.com/macros/s/AKfycbyvXRPyiUdi1zm0AyS6pkskZoERRrm_X60oEtYY_6NLAIBw2Nb2ekAK1pYpcPxaOqa8/exec",
+      googleScriptUrl: "",
       flightDateShort: "18.07.2026",
       venueDateLabel: "Saturday, 18 July 2026",
       countdownTarget: "2026-07-18T09:30:00+07:00",
@@ -655,10 +806,30 @@
       googleCalendarUrl: "https://calendar.google.com/calendar/render?action=TEMPLATE&text=David+%26+Efvlint+Wedding&dates=20260718T023000Z/20260718T080000Z&location=Glasshouse+Cerita+Rasa+Jakarta",
       musicUrl: "",
       story: [
-        { year: "2021", title: "First Encounter", desc: "A chance meeting over coffee that sparked endless conversation." },
-        { year: "2022", title: "First Journey", desc: "Our very first flight together exploring new horizons." },
-        { year: "2025", title: "The Proposal", desc: "Under the midnight sky, a quiet promise for a lifetime." },
-        { year: "2026", title: "Forever Begins", desc: "Ready to board our next chapter surrounded by loved ones." }
+        {
+          year: "2021",
+          title: "First Encounter",
+          desc: "A chance meeting over coffee that sparked endless conversation.",
+          detail: "Two cups turned into three hours of stories, laughter, and the quiet realization that we never wanted the afternoon to end.\n\nWhat started as a simple conversation quickly became the highlight of every week, planting the first seed of a friendship that felt effortlessly like home."
+        },
+        {
+          year: "2022",
+          title: "First Journey",
+          desc: "Our very first flight together exploring new horizons.",
+          detail: "Window seats, handwritten playlists, and getting happily lost in new streets taught us how effortless traveling together could be.\n\nBetween missed turns, late-night snacks, and quiet moments watching the sky change colors, we discovered that the best destination was always right beside each other."
+        },
+        {
+          year: "2025",
+          title: "The Proposal",
+          desc: "Under the midnight sky, a quiet promise for a lifetime.",
+          detail: "Away from the noise, with city lights glowing below, we said yes to choosing each other in every season ahead.\n\nIt wasn't just a question about the future—it was a promise to keep building, laughing, and navigating every adventure hand in hand."
+        },
+        {
+          year: "2026",
+          title: "Forever Begins",
+          desc: "Ready to board our next chapter surrounded by loved ones.",
+          detail: "Now our favorite passengers are gathering at Glasshouse to witness our vows and celebrate the start of forever.\n\nThank you for being part of our story—we can't wait to take off into this new chapter with your love and blessings."
+        }
       ],
       timeline: [
         { time: "09:30", title: "Guest Gathering", desc: "Arrival & boarding check-in" },
@@ -670,7 +841,8 @@
         "https://placehold.co/600x800/24476C/E6E8E6?text=Photo+1",
         "https://placehold.co/600x800/0A122A/E6E8E6?text=Photo+2",
         "https://placehold.co/600x800/1B1B1B/E6E8E6?text=Photo+3",
-        "https://placehold.co/600x800/24476C/E6E8E6?text=Photo+4"
+        "https://placehold.co/600x800/24476C/E6E8E6?text=Photo+4",
+        "https://placehold.co/600x800/0A122A/E6E8E6?text=Photo+5"
       ],
       thankYouPhoto: "https://placehold.co/900x1400/24476C/E6E8E6?text=DAVID+%26+EFVLINT",
       qrisUrl: "https://placehold.co/180x180/E6E8E6/0A122A?text=QRIS+CODE",
@@ -682,26 +854,30 @@
 
     (() => {
       const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
-      setTxt("coverBride", INVITATION_CONFIG.brideName);
-      setTxt("coverGroom", INVITATION_CONFIG.groomName);
-      setTxt("ticketBride", INVITATION_CONFIG.brideName);
-      setTxt("ticketGroom", INVITATION_CONFIG.groomName);
+      const setAttr = (id, attr, val) => { const el = document.getElementById(id); if (el && val) el.setAttribute(attr, val); };
+
+      setTxt("coverBride", INVITATION_CONFIG.groomName);
+      setTxt("coverGroom", INVITATION_CONFIG.brideName);
+      setTxt("ticketBride", INVITATION_CONFIG.groomName);
+      setTxt("ticketGroom", INVITATION_CONFIG.brideName);
+      setTxt("groomFullName", INVITATION_CONFIG.groomFullName);
+      setTxt("brideFullName", INVITATION_CONFIG.brideFullName);
       setTxt("ticketDate", INVITATION_CONFIG.flightDateShort);
       setTxt("ticketCity", INVITATION_CONFIG.destinationCity);
       setTxt("venueDateLabel", INVITATION_CONFIG.venueDateLabel);
       setTxt("venueNameEl", INVITATION_CONFIG.venueName);
       setTxt("venueAddressEl", INVITATION_CONFIG.venueAddress);
-      setTxt("finaleCouple", `${INVITATION_CONFIG.brideName} & ${INVITATION_CONFIG.groomName}`);
+      setTxt("finaleCouple", `${INVITATION_CONFIG.groomName} & ${INVITATION_CONFIG.brideName}`);
       setTxt("finaleDate", INVITATION_CONFIG.flightDateShort);
 
-      const mapLink = document.getElementById("mapLinkBtn");
-      if (mapLink) mapLink.href = INVITATION_CONFIG.googleMapsUrl;
-      const calLink = document.getElementById("calLinkBtn");
-      if (calLink) calLink.href = INVITATION_CONFIG.googleCalendarUrl;
-      const bgImg = document.getElementById("thankYouBgImg");
-      if (bgImg) bgImg.src = INVITATION_CONFIG.thankYouPhoto;
-      const qrisImg = document.getElementById("qrisImage");
-      if (qrisImg) qrisImg.src = INVITATION_CONFIG.qrisUrl;
+      setAttr("coverBgPhoto", "src", INVITATION_CONFIG.coverPhoto);
+      setAttr("coupleIntroPhoto", "src", INVITATION_CONFIG.couplePhoto);
+      setAttr("groomIgLink", "href", INVITATION_CONFIG.groomInstagram);
+      setAttr("brideIgLink", "href", INVITATION_CONFIG.brideInstagram);
+      setAttr("mapLinkBtn", "href", INVITATION_CONFIG.googleMapsUrl);
+      setAttr("calLinkBtn", "href", INVITATION_CONFIG.googleCalendarUrl);
+      setAttr("thankYouBgImg", "src", INVITATION_CONFIG.thankYouPhoto);
+      setAttr("qrisImage", "src", INVITATION_CONFIG.qrisUrl);
 
       const musicSrc = document.getElementById("bgMusicSource");
       if (musicSrc && INVITATION_CONFIG.musicUrl) musicSrc.src = INVITATION_CONFIG.musicUrl;
@@ -744,60 +920,71 @@
       const rawEmail = params.get("email");
       const rawToken = params.get("token") ? params.get("token").trim() : "";
       let verifiedGuestEmail = rawEmail ? rawEmail.trim().toLowerCase() : "";
-      let verifiedByToken = false;
       let guestDisplay = rawTo && rawTo.trim() ? rawTo.trim() : INVITATION_CONFIG.defaultGuest;
+
       const coverGuestEl = document.getElementById("coverGuestName");
       const ticketPassengerEl = document.getElementById("ticketPassengerName");
       const guestNameInput = document.getElementById("guestName");
-      const guestEmailInput = document.getElementById("guestEmailInput");
-      const emailGateBox = document.getElementById("emailGateBox");
       const openingCover = document.getElementById("openingCover");
       const openBtn = document.getElementById("openInvitationBtn");
-      const emailGateError = document.getElementById("emailGateError");
-      if (guestEmailInput && verifiedGuestEmail) guestEmailInput.value = verifiedGuestEmail;
+
       if (coverGuestEl) coverGuestEl.textContent = guestDisplay;
       if (ticketPassengerEl) ticketPassengerEl.textContent = guestDisplay;
       if (guestNameInput && rawTo && rawTo.trim()) guestNameInput.value = guestDisplay;
 
-      if (rawToken && INVITATION_CONFIG.googleScriptUrl) {
-        if (emailGateBox) emailGateBox.classList.add("hidden");
-        fetch(`${INVITATION_CONFIG.googleScriptUrl}?action=verify&token=${encodeURIComponent(rawToken)}`)
-          .then((r) => r.json())
-          .then((data) => {
-            if (data && data.ok) {
-              const g = data.guest || data;
-              verifiedByToken = true;
-              verifiedGuestEmail = g.email || "";
-              guestDisplay = g.name || guestDisplay;
-              if (coverGuestEl) coverGuestEl.textContent = guestDisplay;
-              if (ticketPassengerEl) ticketPassengerEl.textContent = guestDisplay;
-              if (guestNameInput) guestNameInput.value = guestDisplay;
-              if (openBtn) openBtn.innerHTML = openBtn.innerHTML.replace("Verify & Open Invitation", "Open Invitation");
-            } else {
-              if (emailGateBox) emailGateBox.classList.remove("hidden");
-              if (emailGateError) {
-                emailGateError.textContent = (data && data.error) || "Invalid invite link. Please enter your email.";
-                emailGateError.classList.remove("hidden");
-              }
-            }
-          })
-          .catch(() => {
-            if (emailGateBox) emailGateBox.classList.remove("hidden");
-          });
+      /* 2. STORY POPOVER + RENDER STORY, TIMELINE, LOOPING GALLERY & GIFT ACCOUNTS */
+      const popoverBackdrop = document.getElementById("journeyPopoverBackdrop");
+      const popoverCard = document.getElementById("journeyPopoverCard");
+      const closePopoverBtn = document.getElementById("closePopoverBtn");
+
+      function openJourneyPopover(index) {
+        const item = INVITATION_CONFIG.story[index];
+        if (!item || !popoverBackdrop) return;
+        setTxt("popoverYear", item.year);
+        setTxt("popoverTitle", item.title);
+        setTxt("popoverSummary", item.desc);
+        setTxt("popoverDetail", item.detail || item.desc);
+        popoverBackdrop.classList.add("is-open");
       }
 
-      /* 2. RENDER STORY, TIMELINE, GALLERY & GIFT ACCOUNTS */
+      function closeJourneyPopover() {
+        if (popoverBackdrop) popoverBackdrop.classList.remove("is-open");
+      }
+
+      if (popoverBackdrop && popoverCard) {
+        popoverBackdrop.addEventListener("click", (e) => {
+          if (!popoverCard.contains(e.target)) closeJourneyPopover();
+        });
+      }
+      if (closePopoverBtn) closePopoverBtn.addEventListener("click", closeJourneyPopover);
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeJourneyPopover();
+      });
+
       const storyGrid = document.getElementById("storyGrid");
       if (storyGrid) {
-        storyGrid.innerHTML = INVITATION_CONFIG.story.map((m) => `
-          <div class="rounded-xl bg-[#24476C]/35 border border-[#E6E8E6]/15 px-4 py-3">
-            <div class="flex items-center justify-between">
+        storyGrid.innerHTML = INVITATION_CONFIG.story.map((m, idx) => `
+          <button
+            type="button"
+            data-story-idx="${idx}"
+            class="story-card-btn w-full text-left rounded-xl bg-[#24476C]/35 border border-[#E6E8E6]/20 px-4 py-3 hover:bg-[#24476C]/55 transition-colors group"
+          >
+            <div class="flex items-center justify-between gap-2">
               <span class="font-serif-luxury text-lg text-[#E6E8E6] font-semibold">${m.title}</span>
-              <span class="text-[9px] tracking-[0.2em] text-[#A8A9AD] font-semibold">${m.year}</span>
+              <span class="inline-flex items-center gap-1.5 text-[9px] tracking-[0.2em] text-[#A8A9AD] font-semibold">
+                ${m.year}
+                <span class="text-[#E6E8E6]/80 group-hover:translate-x-0.5 transition-transform">↗</span>
+              </span>
             </div>
             <p class="text-[10.5px] text-[#E6E8E6]/80 mt-0.5 leading-snug">${m.desc}</p>
-          </div>
+          </button>
         `).join("");
+
+        storyGrid.querySelectorAll(".story-card-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            openJourneyPopover(Number(btn.dataset.storyIdx));
+          });
+        });
       }
 
       const timelineList = document.getElementById("timelineList");
@@ -814,24 +1001,79 @@
         `).join("");
       }
 
+      // Seamless infinite rolling gallery (up to 5 photos)
       const galleryTrack = document.getElementById("galleryTrack");
       const galleryDots = document.getElementById("galleryDots");
       const lightboxModal = document.getElementById("lightboxModal");
       const lightboxImg = document.getElementById("lightboxImg");
-      if (galleryTrack && galleryDots) {
-        galleryTrack.innerHTML = INVITATION_CONFIG.gallery.map((src, i) => `
-          <div class="gallery-item" data-idx="${i}">
-            <img src="${src}" alt="Gallery photo ${i + 1}" />
+      const galleryPhotos = INVITATION_CONFIG.gallery.slice(0, 5);
+      let galleryAutoTimer = null;
+      let galleryResetTimer = null;
+      let isGalleryPaused = false;
+
+      if (galleryTrack && galleryDots && galleryPhotos.length > 0) {
+        const loopedPhotos = [
+          { src: galleryPhotos[galleryPhotos.length - 1], realIdx: galleryPhotos.length - 1, clone: true },
+          ...galleryPhotos.map((src, i) => ({ src, realIdx: i, clone: false })),
+          { src: galleryPhotos[0], realIdx: 0, clone: true }
+        ];
+
+        galleryTrack.innerHTML = loopedPhotos.map((item) => `
+          <div class="gallery-item" data-real-idx="${item.realIdx}" data-clone="${item.clone}">
+            <img src="${item.src}" alt="Gallery photo ${item.realIdx + 1}" />
           </div>
         `).join("");
-        galleryDots.innerHTML = INVITATION_CONFIG.gallery.map((_, i) => `
+
+        galleryDots.innerHTML = galleryPhotos.map((_, i) => `
           <span class="h-1.5 rounded-full transition-all duration-300 ${i === 0 ? "w-5 bg-[#E6E8E6]" : "w-1.5 bg-[#A8A9AD]/50"}"></span>
         `).join("");
+
+        const getTrackItems = () => Array.from(galleryTrack.querySelectorAll(".gallery-item"));
+        const centerScrollLeftFor = (el) => el.offsetLeft - (galleryTrack.clientWidth - el.clientWidth) / 2;
+
+        const jumpToSlot = (slotIdx) => {
+          const items = getTrackItems();
+          const target = items[slotIdx];
+          if (!target) return;
+          const prevBehavior = galleryTrack.style.scrollBehavior;
+          galleryTrack.style.scrollBehavior = "auto";
+          galleryTrack.scrollLeft = centerScrollLeftFor(target);
+          galleryTrack.style.scrollBehavior = prevBehavior;
+        };
+
+        const smoothToSlot = (slotIdx) => {
+          const items = getTrackItems();
+          const target = items[slotIdx];
+          if (!target) return;
+          galleryTrack.scrollTo({ left: centerScrollLeftFor(target), behavior: "smooth" });
+        };
+
+        const getClosestSlot = () => {
+          const items = getTrackItems();
+          const center = galleryTrack.scrollLeft + galleryTrack.clientWidth / 2;
+          let activeSlot = 1;
+          let bestDist = Infinity;
+          items.forEach((el, idx) => {
+            const dist = Math.abs(el.offsetLeft + el.clientWidth / 2 - center);
+            if (dist < bestDist) { bestDist = dist; activeSlot = idx; }
+          });
+          return activeSlot;
+        };
+
+        const updateGalleryDots = (realIdx) => {
+          Array.from(galleryDots.children).forEach((dot, idx) => {
+            dot.className = `h-1.5 rounded-full transition-all duration-300 ${idx === realIdx ? "w-5 bg-[#E6E8E6]" : "w-1.5 bg-[#A8A9AD]/50"}`;
+          });
+        };
+
+        // Start on real Photo 1 (slot index 1)
+        requestAnimationFrame(() => jumpToSlot(1));
 
         galleryTrack.querySelectorAll(".gallery-item").forEach((item) => {
           item.addEventListener("click", () => {
             const img = item.querySelector("img");
             if (lightboxImg && lightboxModal && img) {
+              isGalleryPaused = true;
               lightboxImg.src = img.src;
               lightboxModal.classList.remove("hidden");
               lightboxModal.classList.add("flex");
@@ -840,30 +1082,46 @@
         });
 
         galleryTrack.addEventListener("scroll", () => {
-          const items = Array.from(galleryTrack.querySelectorAll(".gallery-item"));
-          const center = galleryTrack.scrollLeft + galleryTrack.clientWidth / 2;
-          let activeIdx = 0;
-          let bestDist = Infinity;
-          items.forEach((el, idx) => {
-            const dist = Math.abs(el.offsetLeft + el.clientWidth / 2 - center);
-            if (dist < bestDist) { bestDist = dist; activeIdx = idx; }
-          });
-          Array.from(galleryDots.children).forEach((dot, idx) => {
-            dot.className = `h-1.5 rounded-full transition-all duration-300 ${idx === activeIdx ? "w-5 bg-[#E6E8E6]" : "w-1.5 bg-[#A8A9AD]/50"}`;
-          });
+          const slot = getClosestSlot();
+          const items = getTrackItems();
+          const realIdx = Number(items[slot]?.dataset.realIdx || 0);
+          updateGalleryDots(realIdx);
+
+          if (galleryResetTimer) clearTimeout(galleryResetTimer);
+          galleryResetTimer = setTimeout(() => {
+            const currentSlot = getClosestSlot();
+            if (currentSlot === 0) {
+              jumpToSlot(galleryPhotos.length);
+            } else if (currentSlot === galleryPhotos.length + 1) {
+              jumpToSlot(1);
+            }
+          }, 140);
         });
+
+        const pauseAuto = () => { isGalleryPaused = true; };
+        const resumeAuto = () => { isGalleryPaused = false; };
+        galleryTrack.addEventListener("touchstart", pauseAuto, { passive: true });
+        galleryTrack.addEventListener("touchend", () => setTimeout(resumeAuto, 1200), { passive: true });
+        galleryTrack.addEventListener("mouseenter", pauseAuto);
+        galleryTrack.addEventListener("mouseleave", resumeAuto);
+
+        galleryAutoTimer = setInterval(() => {
+          if (isGalleryPaused) return;
+          const nextSlot = getClosestSlot() + 1;
+          smoothToSlot(nextSlot);
+        }, 3200);
       }
+
       const closeLightboxBtn = document.getElementById("closeLightboxBtn");
       if (closeLightboxBtn && lightboxModal) {
-        closeLightboxBtn.addEventListener("click", () => {
+        const closeLb = () => {
           lightboxModal.classList.add("hidden");
           lightboxModal.classList.remove("flex");
-        });
+          isGalleryPaused = false;
+        };
+        closeLightboxBtn.addEventListener("click", closeLb);
         lightboxModal.addEventListener("click", (e) => {
-          if (e.target === lightboxModal) {
-            lightboxModal.classList.add("hidden");
-            lightboxModal.classList.remove("flex");
-          }
+          if (e.target === lightboxModal) closeLb();
         });
       }
 
@@ -955,7 +1213,7 @@
         toggleQrisBtn.addEventListener("click", () => qrisBox.classList.toggle("hidden"));
       }
 
-      /* 6. RSVP & WISHES WALL (Max 2 Guests + Google Sheets Sync) */
+      /* 6. RSVP & WISHES WALL (Max 2 Guests + localStorage persistence) */
       const WISHES_KEY = "david_efvlint_wishes_v1";
       function loadWishes() {
         try { return JSON.parse(localStorage.getItem(WISHES_KEY) || "[]"); } catch (e) { return []; }
@@ -993,19 +1251,6 @@
         }).join("");
       }
       renderWishes();
-
-      if (INVITATION_CONFIG.googleScriptUrl) {
-        fetch(`${INVITATION_CONFIG.googleScriptUrl}?action=wishes`)
-          .then((r) => r.json())
-          .then((res) => {
-            if (res && res.ok && Array.isArray(res.wishes) && res.wishes.length > 0) {
-              wishes = res.wishes;
-              saveWishes(wishes);
-              renderWishes();
-            }
-          })
-          .catch(() => {});
-      }
 
       let attendance = "yes";
       let guestCount = 1;
@@ -1049,17 +1294,6 @@
         wishes.unshift(payload);
         saveWishes(wishes);
         renderWishes();
-
-        if (INVITATION_CONFIG.googleScriptUrl) {
-          try {
-            await fetch(INVITATION_CONFIG.googleScriptUrl, {
-              method: "POST",
-              mode: "no-cors",
-              headers: { "Content-Type": "text/plain;charset=utf-8" },
-              body: JSON.stringify(payload)
-            });
-          } catch (err) {}
-        }
 
         e.target.reset();
         if (guestNameInput && guestDisplay && guestDisplay !== INVITATION_CONFIG.defaultGuest) {
@@ -1120,67 +1354,13 @@
         musicBtn.addEventListener("click", () => { isPlaying ? stopMusic() : startMusic(); });
       }
 
-      /* 8. OPENING COVER + EMAIL VERIFICATION GATE */
-      openBtn.addEventListener("click", async () => {
-        if (verifiedByToken) {
+      /* 8. OPENING COVER: Direct Open */
+      if (openBtn && openingCover) {
+        openBtn.addEventListener("click", () => {
           openingCover.classList.add("is-open");
           startMusic();
-          return;
-        }
-
-        const enteredEmail = guestEmailInput ? guestEmailInput.value.trim().toLowerCase() : "";
-
-        if (INVITATION_CONFIG.googleScriptUrl) {
-          if (!enteredEmail) {
-            if (emailGateError) {
-              emailGateError.textContent = "Please enter the email address from your invitation.";
-              emailGateError.classList.remove("hidden");
-            }
-            return;
-          }
-          if (emailGateError) emailGateError.classList.add("hidden");
-          const prevText = openBtn.textContent;
-          openBtn.disabled = true;
-          openBtn.textContent = "Verifying...";
-
-          try {
-            const resp = await fetch(
-              `${INVITATION_CONFIG.googleScriptUrl}?action=verify&email=${encodeURIComponent(enteredEmail)}`
-            );
-            const data = await resp.json();
-            if (!data || !data.ok) {
-              if (emailGateError) {
-                emailGateError.textContent = (data && data.error) || "This email is not on our guest list.";
-                emailGateError.classList.remove("hidden");
-              }
-              openBtn.disabled = false;
-              openBtn.textContent = prevText;
-              return;
-            }
-            const g = data.guest || data;
-            verifiedGuestEmail = g.email || enteredEmail;
-            guestDisplay = g.name || guestDisplay;
-            if (coverGuestEl) coverGuestEl.textContent = guestDisplay;
-            if (ticketPassengerEl) ticketPassengerEl.textContent = guestDisplay;
-            if (guestNameInput) guestNameInput.value = guestDisplay;
-          } catch (err) {
-            if (emailGateError) {
-              emailGateError.textContent = "Unable to verify right now. Please try again.";
-              emailGateError.classList.remove("hidden");
-            }
-            openBtn.disabled = false;
-            openBtn.textContent = prevText;
-            return;
-          }
-          openBtn.disabled = false;
-          openBtn.textContent = prevText;
-        } else if (enteredEmail) {
-          verifiedGuestEmail = enteredEmail;
-        }
-
-        openingCover.classList.add("is-open");
-        startMusic();
-      });
+        });
+      }
     })();
   </script>
 </body>
