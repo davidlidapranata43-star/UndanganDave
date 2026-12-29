@@ -3,1224 +3,528 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Alya &amp; Raditya — Wedding Boarding Pass</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Alya & Raditya — Wedding Invitation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --eclipse: #1B1B1B;
-      --moonlight: #A8A9AD;
-      --astral: #24476C;
-      --midnight: #0A122A;
-      --stardust: #E6E8E6;
+      --midnight-navy: #0A122A;
+      --astral-blue: #24476C;
+      --eclipse-black: #1B1B1B;
+      --moonlight-gray: #A8A9AD;
+      --stardust-white: #E6E8E6;
+      --card-cream: #F1F2F0;
     }
 
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    html, body {
-      margin: 0;
-      padding: 0;
-      background-color: var(--midnight);
-      color: var(--stardust);
-      font-family: 'Montserrat', sans-serif;
-      overflow: hidden;
-      height: 100%;
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--midnight-navy);
+      color: var(--stardust-white);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
     }
 
-    .font-serif-luxury {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-    }
+    .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
 
-    /* Full-screen scroll-snap deck */
-    .deck-container {
-      height: 100dvh;
-      width: 100%;
-      overflow-y: auto;
-      scroll-snap-type: y mandatory;
-      scroll-behavior: smooth;
-      -webkit-overflow-scrolling: touch;
-      position: relative;
-      z-index: 2;
-    }
-
-    .deck-slide {
-      min-height: 100dvh;
-      width: 100%;
-      scroll-snap-align: start;
-      scroll-snap-stop: always;
+    /* Cover Gate */
+    #coverGate {
+      min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 3.5rem 1rem 2.5rem;
-      position: relative;
-      opacity: 0.35;
-      transform: scale(0.96);
-      filter: blur(2px);
-      transition: opacity 0.65s ease, transform 0.65s ease, filter 0.65s ease;
+      padding: 24px 16px;
+      background: radial-gradient(circle at top, #162652 0%, var(--midnight-navy) 65%);
     }
 
-    .deck-slide.is-active {
-      opacity: 1;
-      transform: scale(1);
-      filter: blur(0);
-    }
-
-    /* Scalloped ticket edges */
-    .scallop-top, .scallop-bottom {
-      height: 12px;
+    .ticket {
       width: 100%;
-      background-size: 20px 12px;
+      max-width: 420px;
+      background: var(--card-cream);
+      color: var(--eclipse-black);
+      border-radius: 10px;
+      padding: 36px 26px 32px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      background-image:
+        radial-gradient(circle at 12px 0, var(--midnight-navy) 6px, transparent 6.5px),
+        radial-gradient(circle at 12px 100%, var(--midnight-navy) 6px, transparent 6.5px);
+      background-size: 24px 100%;
       background-repeat: repeat-x;
     }
-    .scallop-top {
-      background-image: radial-gradient(circle at 10px 0, transparent 7px, #E6E8E6 7.5px);
-    }
-    .scallop-bottom {
-      background-image: radial-gradient(circle at 10px 12px, transparent 7px, #E6E8E6 7.5px);
+
+    .ticket-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--astral-blue);
+      margin-bottom: 18px;
+      font-weight: 600;
     }
 
-    /* Ambient clouds & stardust */
-    .cloud-band {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
-    .cloud {
-      position: absolute;
-      width: 140%;
-      height: 180px;
-      background: radial-gradient(ellipse at center, rgba(168,169,173,0.08) 0%, transparent 70%);
-      animation: drift 28s linear infinite;
-    }
-    .cloud.c2 {
-      top: 55%;
-      opacity: 0.65;
-      animation-duration: 38s;
-      animation-direction: reverse;
-    }
-    @keyframes drift {
-      0% { transform: translateX(-20%); }
-      50% { transform: translateX(0%); }
-      100% { transform: translateX(-20%); }
+    .couple-title {
+      font-size: 40px;
+      line-height: 1.05;
+      color: var(--midnight-navy);
+      font-weight: 600;
+      letter-spacing: 0.04em;
     }
 
-    .stardust-dot {
-      position: fixed;
-      border-radius: 9999px;
-      background: #E6E8E6;
-      opacity: 0.35;
-      pointer-events: none;
-      z-index: 1;
-      animation: rise linear infinite;
-    }
-    @keyframes rise {
-      0% { transform: translateY(105vh) scale(0.6); opacity: 0; }
-      15% { opacity: 0.45; }
-      85% { opacity: 0.45; }
-      100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+    .couple-amp {
+      display: block;
+      font-size: 26px;
+      font-style: italic;
+      color: var(--astral-blue);
+      margin: 6px 0;
     }
 
-    /* Ticket & timeline animations */
-    @keyframes flyAcross {
-      0% { transform: translateX(-12%) translateY(2px); opacity: 0; }
-      10% { opacity: 1; }
-      90% { opacity: 1; }
-      100% { transform: translateX(108%) translateY(-2px); opacity: 0; }
-    }
-    .fly-plane {
-      animation: flyAcross 7.5s ease-in-out infinite;
+    .divider {
+      width: 48px;
+      height: 1px;
+      background: var(--moonlight-gray);
+      margin: 20px auto;
     }
 
-    @keyframes spinSlow {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-    .spin-slow { animation: spinSlow 24s linear infinite; }
-    .spin-stamp { animation: spinSlow 18s linear infinite; }
-
-    @keyframes scanline {
-      0% { top: 0%; opacity: 0.2; }
-      50% { top: 94%; opacity: 0.85; }
-      100% { top: 0%; opacity: 0.2; }
-    }
-    .barcode-scan {
-      position: relative;
-      overflow: hidden;
-    }
-    .barcode-scan::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: #24476C;
-      box-shadow: 0 0 8px rgba(36,71,108,0.8);
-      animation: scanline 2.8s ease-in-out infinite;
+    .guest-eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #5d6470;
+      margin-bottom: 4px;
     }
 
-    @keyframes glideVertical {
-      0% { top: 4%; }
-      50% { top: 88%; }
-      100% { top: 4%; }
-    }
-    .timeline-plane {
-      animation: glideVertical 9s ease-in-out infinite;
+    #guestDisplayName {
+      font-size: 32px;
+      color: var(--midnight-navy);
+      font-weight: 600;
+      margin-bottom: 6px;
     }
 
-    @keyframes heartbeat {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.18); }
-    }
-    .heart-pulse { animation: heartbeat 1.5s ease-in-out infinite; }
-
-    @keyframes pulseRing {
-      0% { box-shadow: 0 0 0 0 rgba(36,71,108,0.55); }
-      70% { box-shadow: 0 0 0 12px rgba(36,71,108,0); }
-      100% { box-shadow: 0 0 0 0 rgba(36,71,108,0); }
-    }
-    .pulse-ring { animation: pulseRing 2.2s infinite; }
-
-    /* Opening Cover Slide */
-    #openingCover {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      background: rgba(10,18,42,0.97);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1.25rem;
-      transition: transform 0.75s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.65s ease;
-    }
-    #openingCover.is-open {
-      transform: translateY(-100%);
-      opacity: 0;
-      pointer-events: none;
+    .guest-sub {
+      font-size: 13px;
+      color: #555b66;
+      margin-bottom: 22px;
     }
 
-    /* Borderless horizontal gallery */
-    .gallery-track {
-      display: flex;
-      gap: 1.25rem;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      padding: 0.75rem 10vw 1.25rem;
-      scrollbar-width: none;
-      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%);
-      mask-image: linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%);
+    #emailFieldGroup {
+      text-align: left;
+      margin-bottom: 14px;
     }
-    .gallery-track::-webkit-scrollbar { display: none; }
-    .gallery-item {
-      flex: 0 0 74vw;
-      max-width: 310px;
-      aspect-ratio: 3 / 4;
-      scroll-snap-align: center;
-      position: relative;
-      border-radius: 1rem;
-      overflow: hidden;
-      cursor: pointer;
+
+    #emailFieldGroup label {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--astral-blue);
+      font-weight: 600;
+      margin-bottom: 6px;
     }
-    .gallery-item img {
+
+    #emailInput {
       width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.5s ease;
-    }
-    .gallery-item:hover img { transform: scale(1.04); }
-
-    /* Vinyl spin */
-    .vinyl-spin { animation: spinSlow 6s linear infinite; }
-    .vinyl-paused { animation-play-state: paused; }
-
-    /* Toast */
-    #toastBanner {
-      position: fixed;
-      top: 3.5rem;
-      left: 50%;
-      transform: translateX(-50%) translateY(-16px);
-      opacity: 0;
-      pointer-events: none;
-      z-index: 80;
-      transition: all 0.3s ease;
-    }
-    #toastBanner.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
+      padding: 13px 14px;
+      border: 1px solid #cfd3d8;
+      border-radius: 8px;
+      font-size: 14px;
+      background: #ffffff;
+      color: var(--eclipse-black);
+      outline: none;
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation: none !important;
-        transition-duration: 0.01ms !important;
-      }
+    #emailInput:focus { border-color: var(--astral-blue); }
+
+    #gateMessage {
+      font-size: 12px;
+      color: #5d6470;
+      min-height: 18px;
+      margin-bottom: 14px;
+      text-align: center;
     }
+
+    #gateMessage.error { color: #9b2226; }
+    #gateMessage.ok { color: var(--astral-blue); }
+
+    .btn-primary {
+      width: 100%;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 999px;
+      background: var(--midnight-navy);
+      color: var(--stardust-white);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-primary:hover { background: var(--astral-blue); }
+    .btn-primary:active { transform: scale(0.98); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    /* Main Invitation */
+    #invitationMain {
+      display: none;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+
+    .section-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(230, 232, 230, 0.14);
+      border-radius: 16px;
+      padding: 28px 24px;
+      margin-bottom: 22px;
+      backdrop-filter: blur(6px);
+    }
+
+    .section-title {
+      font-size: 28px;
+      color: var(--stardust-white);
+      margin-bottom: 10px;
+      letter-spacing: 0.02em;
+    }
+
+    .section-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--moonlight-gray);
+      margin-bottom: 6px;
+    }
+
+    .form-row { margin-bottom: 14px; }
+    .form-row label {
+      display: block;
+      font-size: 12px;
+      color: var(--moonlight-gray);
+      margin-bottom: 6px;
+    }
+
+    .form-row input,
+    .form-row select,
+    .form-row textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(230, 232, 230, 0.22);
+      background: rgba(10, 18, 42, 0.65);
+      color: var(--stardust-white);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .form-row textarea { min-height: 90px; resize: vertical; }
+
+    .wish-item {
+      border-top: 1px solid rgba(230, 232, 230, 0.12);
+      padding: 14px 0;
+    }
+
+    .wish-item:first-child { border-top: none; padding-top: 4px; }
+    .wish-name { font-weight: 600; color: var(--stardust-white); font-size: 14px; }
+    .wish-badge {
+      display: inline-block;
+      margin-left: 8px;
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--astral-blue);
+      color: var(--stardust-white);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .wish-text { color: var(--stardust-white); opacity: 0.88; font-size: 14px; margin-top: 4px; }
+
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <!-- Background Audio (put direct MP3 URL inside INVITATION_CONFIG.musicUrl) -->
-  <audio id="bgMusic" loop preload="none">
-    <source id="bgMusicSource" src="" type="audio/mpeg" />
-  </audio>
 
-  <!-- Ambient clouds -->
-  <div class="cloud-band" aria-hidden="true">
-    <div class="cloud" style="top:12%;"></div>
-    <div class="cloud c2"></div>
-  </div>
-  <div id="stardustLayer" aria-hidden="true"></div>
+  <!-- COVER / TOKEN & EMAIL GATE -->
+  <section id="coverGate">
+    <div class="ticket">
+      <div class="ticket-eyebrow">Boarding Pass Invitation</div>
+      <h1 class="couple-title serif">
+        ALYA
+        <span class="couple-amp">&</span>
+        RADITYA
+      </h1>
 
-  <!-- Toast Banner -->
-  <div id="toastBanner" class="px-4 py-2 rounded-full bg-[#E6E8E6] text-[#0A122A] text-[10px] font-semibold tracking-[0.18em] uppercase shadow-xl">
-    Copied!
-  </div>
+      <div class="divider"></div>
 
-  <!-- Top Flight Progress Bar -->
-  <header class="fixed top-0 left-0 right-0 z-40 px-4 pt-3 pb-2 bg-gradient-to-b from-[#0A122A] via-[#0A122A]/85 to-transparent pointer-events-none">
-    <div class="max-w-md mx-auto">
-      <div class="flex items-center justify-between text-[8px] tracking-[0.22em] uppercase text-[#A8A9AD] mb-1">
-        <span>HOME</span>
-        <span id="slideCounterLabel" class="text-[#E6E8E6] font-semibold">1 / 8</span>
-        <span>GLASSHOUSE</span>
+      <div class="guest-eyebrow">Dear Passenger,</div>
+      <div id="guestDisplayName" class="serif">Valued Guest</div>
+      <p class="guest-sub">You are warmly invited to board our celebration.</p>
+
+      <!-- Automatically hidden when a valid ?token= is present -->
+      <div id="emailFieldGroup">
+        <label for="emailInput">Invited Email Address</label>
+        <input id="emailInput" type="email" placeholder="name@example.com" autocomplete="email" />
       </div>
-      <div class="relative h-[2px] bg-[#A8A9AD]/25 rounded-full">
-        <div id="flightProgressFill" class="h-full bg-[#E6E8E6] rounded-full transition-all duration-300" style="width: 0%;"></div>
-        <svg id="flightProgressPlane" class="w-3.5 h-3.5 text-[#E6E8E6] absolute top-1/2 -translate-y-1/2 -translate-x-1/2 rotate-90 transition-all duration-300" style="left: 0%;" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
-        </svg>
+
+      <div id="gateMessage"></div>
+
+      <button id="openBtn" class="btn-primary" type="button">
+        ✈ Verify & Open Invitation
+      </button>
+    </div>
+  </section>
+
+  <!-- MAIN INVITATION CONTENT -->
+  <main id="invitationMain">
+    <div class="section-card" style="text-align:center;">
+      <div class="section-eyebrow">We Are Getting Married</div>
+      <h2 class="section-title serif" style="font-size:38px;">Alya & Raditya</h2>
+      <p style="color: var(--moonlight-gray); font-size:14px;">
+        Glasshouse — Cerita Rasa Nusantara, Jakarta
+      </p>
+      <p id="welcomeNote" style="margin-top:14px; font-size:14px;"></p>
+    </div>
+
+    <div class="section-card">
+      <div class="section-eyebrow">Confirmation</div>
+      <h2 class="section-title serif">RSVP & Wishes</h2>
+      <form id="rsvpForm">
+        <div class="form-row">
+          <label for="rsvpName">Guest Name</label>
+          <input id="rsvpName" type="text" required />
+        </div>
+        <div class="form-row">
+          <label for="rsvpAttendance">Will you attend?</label>
+          <select id="rsvpAttendance">
+            <option value="Attending">Yes, I will attend</option>
+            <option value="Declined">Regretfully, I cannot attend</option>
+          </select>
+        </div>
+        <div class="form-row" id="guestCountRow">
+          <label for="rsvpCount">Number of Guests (Max 2)</label>
+          <select id="rsvpCount">
+            <option value="1">1 Guest</option>
+            <option value="2">2 Guests</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="rsvpWish">Your Wishes & Prayers</label>
+          <textarea id="rsvpWish" placeholder="Write a note for Alya & Raditya..."></textarea>
+        </div>
+        <button id="rsvpSubmitBtn" class="btn-primary" type="submit">Send RSVP & Wish</button>
+        <div id="rsvpStatus" style="margin-top:12px; font-size:13px; text-align:center;"></div>
+      </form>
+    </div>
+
+    <div class="section-card">
+      <div class="section-eyebrow">Wishes Wall</div>
+      <h2 class="section-title serif">Warm Words From Our Guests</h2>
+      <div id="wishesList" style="font-size:14px; color:var(--moonlight-gray);">
+        Loading wishes...
       </div>
     </div>
-  </header>
-
-  <!-- Passive Side Progress Dots -->
-  <div id="sideDots" class="fixed right-2.5 top-1/2 -translate-y-1/2 z-30 flex flex-col gap-2 pointer-events-none" aria-hidden="true"></div>
-
-  <!-- Opening Cover with Guest Email Verification Gate -->
-  <div id="openingCover">
-    <div class="w-full max-w-sm">
-      <div class="scallop-top"></div>
-      <div class="bg-[#E6E8E6] text-[#1B1B1B] px-6 py-7 text-center shadow-2xl">
-        <p class="text-[9px] tracking-[0.3em] uppercase text-[#24476C] font-semibold">Boarding Pass Invitation</p>
-        <h1 class="font-serif-luxury text-4xl font-semibold tracking-wide text-[#0A122A] mt-2 leading-none">
-          <span id="coverBride">ALYA</span>
-          <span class="block text-xl italic font-normal text-[#24476C] my-0.5">&amp;</span>
-          <span id="coverGroom">RADITYA</span>
-        </h1>
-        <div class="w-12 h-[1px] bg-[#A8A9AD] mx-auto my-4"></div>
-        <p class="text-[8px] tracking-[0.25em] uppercase text-[#24476C] font-semibold">Dear Passenger,</p>
-        <p id="coverGuestName" class="font-serif-luxury text-2xl font-semibold text-[#0A122A] mt-0.5">Valued Guest</p>
-        <p class="text-[10px] text-[#1B1B1B]/80 mt-1">
-          You are warmly invited to board our celebration.
-        </p>
-
-        <!-- Email Verification Gate (linked to Google Sheet Guests tab) -->
-        <div id="emailGateBox" class="mt-4 text-left">
-          <label for="guestEmailInput" class="block text-[8px] font-semibold tracking-[0.22em] uppercase text-[#24476C] mb-1">
-            Invited Email Address
-          </label>
-          <input
-            id="guestEmailInput"
-            type="email"
-            placeholder="name@example.com"
-            class="w-full px-3.5 py-2.5 rounded-lg bg-[#FFFFFF] text-[#1B1B1B] placeholder-[#A8A9AD] border border-[#A8A9AD]/70 text-[12px] outline-none focus:border-[#24476C]"
-          />
-          <p id="emailGateError" class="hidden text-[9.5px] font-medium text-[#24476C] mt-1.5"></p>
-        </div>
-
-        <button
-          id="openInvitationBtn"
-          type="button"
-          class="pulse-ring mt-4 w-full py-3.5 rounded-full bg-[#0A122A] text-[#E6E8E6] text-[10px] font-semibold tracking-[0.26em] uppercase hover:bg-[#24476C] transition-colors flex items-center justify-center gap-2"
-        >
-          <svg class="w-4 h-4 rotate-90" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
-          </svg>
-          Verify &amp; Open Invitation
-        </button>
-
-        <p class="text-[8px] tracking-[0.14em] text-[#24476C]/80 mt-4">
-          Personalize link: <span class="font-semibold">?email=guest@example.com</span>
-        </p>
-      </div>
-      <div class="scallop-bottom"></div>
-    </div>
-  </div>
-
-  <!-- Main 8-Slide Scroll-Snap Deck -->
-  <main id="deckContainer" class="deck-container">
-
-    <!-- SLIDE 1: Departure Boarding Pass -->
-    <section class="deck-slide is-active" data-slide="0">
-      <div class="w-full max-w-sm">
-        <div class="scallop-top"></div>
-        <div class="bg-[#E6E8E6] text-[#1B1B1B] relative overflow-hidden shadow-2xl">
-          <!-- Vertical DEPARTURE strip -->
-          <div class="absolute left-0 top-0 bottom-0 w-7 border-r border-dashed border-[#A8A9AD] flex items-center justify-center">
-            <span class="text-[7px] tracking-[0.35em] uppercase text-[#24476C] font-semibold -rotate-90 whitespace-nowrap">DEPARTURE</span>
-          </div>
-
-          <div class="pl-10 pr-5 py-6 text-center">
-            <p class="text-[9px] tracking-[0.28em] uppercase text-[#24476C] font-semibold">Wedding Ticket</p>
-
-            <!-- Flying Airplane Lane -->
-            <div class="relative h-6 overflow-hidden my-1">
-              <div class="absolute inset-x-0 top-1/2 border-t border-dashed border-[#A8A9AD]"></div>
-              <svg class="fly-plane w-4 h-4 text-[#0A122A] absolute top-1 rotate-90" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
-              </svg>
-            </div>
-
-            <!-- Rotating Globe Meridian SVG -->
-            <svg class="w-16 h-16 mx-auto text-[#24476C] my-1 spin-slow" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
-              <circle cx="32" cy="32" r="24"/>
-              <ellipse cx="32" cy="32" rx="11" ry="24"/>
-              <line x1="8" y1="32" x2="56" y2="32"/>
-              <path d="M12 20h40M12 44h40"/>
-            </svg>
-
-            <h2 class="font-serif-luxury text-4xl font-semibold text-[#0A122A] tracking-wide mt-2 leading-none">
-              <span id="ticketBride">ALYA</span>
-              <span class="block text-xl italic font-normal text-[#24476C] my-0.5">and</span>
-              <span id="ticketGroom">RADITYA</span>
-            </h2>
-
-            <div class="grid grid-cols-2 gap-2 text-left border-y border-[#A8A9AD]/70 py-3 my-4 text-[10px]">
-              <div>
-                <p class="text-[7px] uppercase tracking-[0.2em] text-[#24476C] font-semibold">Passenger</p>
-                <p id="ticketPassengerName" class="font-semibold text-[#0A122A] truncate">Valued Guest</p>
-              </div>
-              <div>
-                <p class="text-[7px] uppercase tracking-[0.2em] text-[#24476C] font-semibold">Flight Date</p>
-                <p id="ticketDate" class="font-semibold text-[#0A122A]">18.07.2026</p>
-              </div>
-              <div>
-                <p class="text-[7px] uppercase tracking-[0.2em] text-[#24476C] font-semibold">Destination</p>
-                <p id="ticketCity" class="font-semibold text-[#0A122A]">Jakarta, ID</p>
-              </div>
-              <div>
-                <p class="text-[7px] uppercase tracking-[0.2em] text-[#24476C] font-semibold">Class</p>
-                <p class="font-semibold text-[#0A122A]">First Class</p>
-              </div>
-            </div>
-
-            <!-- Stamp & Barcode -->
-            <div class="flex items-center justify-between gap-3">
-              <div class="relative w-14 h-14 flex items-center justify-center shrink-0">
-                <svg class="spin-stamp w-14 h-14 text-[#24476C]" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 3" aria-hidden="true">
-                  <circle cx="40" cy="40" r="34"/>
-                </svg>
-                <span class="absolute text-[6.5px] font-bold tracking-[0.16em] uppercase text-[#0A122A] text-center leading-tight">
-                  Boarding<br/>For Love
-                </span>
-              </div>
-              <div class="barcode-scan flex-1 h-10 bg-[repeating-linear-gradient(90deg,#1B1B1B_0px,#1B1B1B_2px,transparent_2px,transparent_4px,#1B1B1B_4px,#1B1B1B_5px,transparent_5px,transparent_9px)] rounded-sm"></div>
-            </div>
-          </div>
-        </div>
-        <div class="scallop-bottom"></div>
-
-        <p class="text-center text-[8px] tracking-[0.26em] uppercase text-[#A8A9AD] mt-4 animate-bounce">
-          Scroll to continue ↓
-        </p>
-      </div>
-    </section>
-
-    <!-- SLIDE 2: Dear Friends & Our Story -->
-    <section class="deck-slide" data-slide="1">
-      <div class="w-full max-w-sm text-center">
-        <p class="text-[9px] tracking-[0.28em] uppercase text-[#A8A9AD] font-semibold">Our Journey</p>
-        <h2 class="font-serif-luxury text-4xl text-[#E6E8E6] mt-1">Dear Friends &amp; Family</h2>
-        <p class="text-[11px] text-[#E6E8E6]/80 mt-2 leading-relaxed">
-          We are thrilled to invite you to join us as we embark on the greatest adventure of our lives.
-        </p>
-
-        <div id="storyGrid" class="grid grid-cols-1 gap-2.5 mt-5 text-left"></div>
-      </div>
-    </section>
-
-    <!-- SLIDE 3: Save The Date & Venue -->
-    <section class="deck-slide" data-slide="2">
-      <div class="w-full max-w-sm">
-        <div class="scallop-top"></div>
-        <div class="bg-[#E6E8E6] text-[#1B1B1B] px-5 py-6 text-center shadow-2xl">
-          <p class="text-[9px] tracking-[0.26em] uppercase text-[#24476C] font-semibold">Save The Date</p>
-          <p id="venueDateLabel" class="font-serif-luxury text-2xl font-semibold text-[#0A122A] mt-0.5">Saturday, 18 July 2026</p>
-
-          <!-- Live Countdown -->
-          <div class="grid grid-cols-4 gap-2 my-4">
-            <div class="rounded-lg bg-[#0A122A] text-[#E6E8E6] py-2">
-              <div id="cdDays" class="font-serif-luxury text-xl font-semibold">00</div>
-              <div class="text-[7px] uppercase tracking-[0.18em] text-[#A8A9AD]">Days</div>
-            </div>
-            <div class="rounded-lg bg-[#0A122A] text-[#E6E8E6] py-2">
-              <div id="cdHours" class="font-serif-luxury text-xl font-semibold">00</div>
-              <div class="text-[7px] uppercase tracking-[0.18em] text-[#A8A9AD]">Hrs</div>
-            </div>
-            <div class="rounded-lg bg-[#0A122A] text-[#E6E8E6] py-2">
-              <div id="cdMins" class="font-serif-luxury text-xl font-semibold">00</div>
-              <div class="text-[7px] uppercase tracking-[0.18em] text-[#A8A9AD]">Min</div>
-            </div>
-            <div class="rounded-lg bg-[#0A122A] text-[#E6E8E6] py-2">
-              <div id="cdSecs" class="font-serif-luxury text-xl font-semibold">00</div>
-              <div class="text-[7px] uppercase tracking-[0.18em] text-[#A8A9AD]">Sec</div>
-            </div>
-          </div>
-
-          <!-- Venue Card -->
-          <div class="border-t border-dashed border-[#A8A9AD] pt-4">
-            <div class="flex items-center justify-center gap-1.5 text-[#24476C]">
-              <svg class="w-4 h-4 heart-pulse" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-              </svg>
-              <span class="text-[9px] tracking-[0.22em] uppercase font-semibold">Destination</span>
-            </div>
-            <h3 id="venueNameEl" class="font-serif-luxury text-2xl font-semibold text-[#0A122A] mt-1">Glasshouse — Cerita Rasa</h3>
-            <p id="venueAddressEl" class="text-[10.5px] text-[#1B1B1B]/80 mt-0.5 leading-snug">
-              Jl. Ampera Raya No. 145, Cilandak Timur, Jakarta Selatan
-            </p>
-            <div class="grid grid-cols-2 gap-2 mt-4">
-              <a id="mapLinkBtn" href="https://maps.google.com" target="_blank" rel="noopener" class="py-2.5 rounded-full bg-[#0A122A] text-[#E6E8E6] text-[9px] font-semibold tracking-[0.18em] uppercase hover:bg-[#24476C] transition-colors">
-                Open Map
-              </a>
-              <a id="calLinkBtn" href="https://calendar.google.com" target="_blank" rel="noopener" class="py-2.5 rounded-full border border-[#24476C] text-[#24476C] text-[9px] font-semibold tracking-[0.18em] uppercase hover:bg-[#24476C] hover:text-[#E6E8E6] transition-colors">
-                Add Calendar
-              </a>
-            </div>
-          </div>
-        </div>
-        <div class="scallop-bottom"></div>
-      </div>
-    </section>
-
-    <!-- SLIDE 4: Timeline -->
-    <section class="deck-slide" data-slide="3">
-      <div class="w-full max-w-sm">
-        <div class="text-center mb-5">
-          <p class="text-[9px] tracking-[0.28em] uppercase text-[#A8A9AD] font-semibold">Flight Schedule</p>
-          <h2 class="font-serif-luxury text-4xl text-[#E6E8E6] mt-1">Timeline</h2>
-        </div>
-
-        <div class="relative pl-10">
-          <div class="absolute left-3.5 top-2 bottom-2 border-l border-dashed border-[#A8A9AD]/60"></div>
-          <svg class="timeline-plane w-4 h-4 text-[#E6E8E6] absolute left-[7px] rotate-180" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
-          </svg>
-          <div id="timelineList" class="space-y-3.5"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLIDE 5: Gentle Attire Guide -->
-    <section class="deck-slide" data-slide="4">
-      <div class="w-full max-w-sm">
-        <div class="scallop-top"></div>
-        <div class="bg-[#E6E8E6] text-[#1B1B1B] px-6 py-7 text-center shadow-2xl">
-          <p class="text-[9px] tracking-[0.28em] uppercase text-[#24476C] font-semibold">Attire Note</p>
-          <h2 class="font-serif-luxury text-4xl text-[#0A122A] mt-1">Dress Code</h2>
-          <p class="text-[11px] text-[#1B1B1B]/80 mt-3 leading-relaxed">
-            Your presence means everything to us. Please wear whatever makes you feel comfortable and joyful. The palette below is simply optional inspiration.
-          </p>
-
-          <div class="flex items-center justify-center gap-3 mt-6">
-            <div class="flex flex-col items-center gap-1">
-              <span class="w-9 h-9 rounded-full bg-[#1B1B1B] border border-[#A8A9AD]/50"></span>
-              <span class="text-[7px] uppercase tracking-[0.12em] text-[#24476C]">Eclipse</span>
-            </div>
-            <div class="flex flex-col items-center gap-1">
-              <span class="w-9 h-9 rounded-full bg-[#A8A9AD] border border-[#1B1B1B]/10"></span>
-              <span class="text-[7px] uppercase tracking-[0.12em] text-[#24476C]">Moonlight</span>
-            </div>
-            <div class="flex flex-col items-center gap-1">
-              <span class="w-9 h-9 rounded-full bg-[#24476C]"></span>
-              <span class="text-[7px] uppercase tracking-[0.12em] text-[#24476C]">Astral</span>
-            </div>
-            <div class="flex flex-col items-center gap-1">
-              <span class="w-9 h-9 rounded-full bg-[#0A122A]"></span>
-              <span class="text-[7px] uppercase tracking-[0.12em] text-[#24476C]">Midnight</span>
-            </div>
-            <div class="flex flex-col items-center gap-1">
-              <span class="w-9 h-9 rounded-full bg-[#E6E8E6] border border-[#A8A9AD]"></span>
-              <span class="text-[7px] uppercase tracking-[0.12em] text-[#24476C]">Stardust</span>
-            </div>
-          </div>
-        </div>
-        <div class="scallop-bottom"></div>
-      </div>
-    </section>
-
-    <!-- SLIDE 6: Borderless Horizontal-Swipe Gallery -->
-    <section class="deck-slide px-0" data-slide="5">
-      <div class="w-full">
-        <div class="text-center px-4 mb-3">
-          <p class="text-[9px] tracking-[0.28em] uppercase text-[#A8A9AD] font-semibold">Moments</p>
-          <h2 class="font-serif-luxury text-4xl text-[#E6E8E6] mt-0.5">Our Gallery</h2>
-          <p class="text-[9px] tracking-[0.18em] uppercase text-[#A8A9AD]/80 mt-1">Swipe sideways · Tap to enlarge</p>
-        </div>
-
-        <div id="galleryTrack" class="gallery-track"></div>
-        <div id="galleryDots" class="flex items-center justify-center gap-1.5 mt-2"></div>
-      </div>
-    </section>
-
-    <!-- SLIDE 7: Digital Gift & RSVP (Max 2 Guests) -->
-    <section class="deck-slide" data-slide="6">
-      <div class="w-full max-w-sm space-y-3">
-        <!-- Collapsible Digital Gift -->
-        <div class="rounded-2xl bg-[#24476C]/35 border border-[#E6E8E6]/20 overflow-hidden backdrop-blur-sm">
-          <button id="toggleGiftBtn" type="button" class="w-full px-4 py-3 flex items-center justify-between text-left">
-            <div>
-              <p class="text-[8px] tracking-[0.24em] uppercase text-[#A8A9AD]">Token of Love</p>
-              <p class="font-serif-luxury text-xl text-[#E6E8E6] leading-tight">Wedding Gift Envelope</p>
-            </div>
-            <span id="giftArrow" class="text-[#E6E8E6] text-xs transition-transform">▼</span>
-          </button>
-          <div id="giftPanel" class="hidden px-4 pb-4 space-y-2 border-t border-[#E6E8E6]/15 pt-3 text-[10px]">
-            <div id="giftAccountsList" class="space-y-2"></div>
-            <button id="toggleQrisBtn" type="button" class="w-full py-2 rounded-lg border border-[#E6E8E6]/30 text-[#E6E8E6] text-[9px] tracking-[0.18em] uppercase hover:bg-[#E6E8E6]/10">
-              Show / Hide QRIS
-            </button>
-            <div id="qrisBox" class="hidden text-center pt-2">
-              <img id="qrisImage" src="https://placehold.co/180x180/E6E8E6/0A122A?text=QRIS+CODE" alt="QRIS" class="w-36 h-36 mx-auto rounded-lg bg-[#E6E8E6] p-1" />
-            </div>
-          </div>
-        </div>
-
-        <!-- RSVP Form -->
-        <div class="rounded-2xl bg-[#24476C]/55 border border-[#E6E8E6]/25 px-4 py-4 backdrop-blur-sm">
-          <div class="text-center mb-3">
-            <h2 class="font-serif-luxury text-3xl text-[#E6E8E6] leading-none">RSVP &amp; Wishes</h2>
-            <p class="text-[9px] text-[#E6E8E6]/80 mt-1">We have reserved up to 2 seats per invitation.</p>
-          </div>
-
-          <form id="rsvpForm" class="space-y-2.5">
-            <input id="guestName" type="text" required placeholder="Your Full Name" class="w-full px-3 py-2 rounded-lg bg-[#E6E8E6] text-[#1B1B1B] placeholder-[#A8A9AD] text-[11px] outline-none" />
-
-            <div class="grid grid-cols-2 gap-2">
-              <button type="button" data-attend="yes" class="attend-btn py-2 rounded-lg text-[9px] font-semibold tracking-[0.16em] uppercase bg-[#0A122A] text-[#E6E8E6]">
-                Joyfully Attend
-              </button>
-              <button type="button" data-attend="no" class="attend-btn py-2 rounded-lg text-[9px] font-semibold tracking-[0.16em] uppercase bg-[#E6E8E6]/20 text-[#E6E8E6]">
-                Regretfully Decline
-              </button>
-            </div>
-
-            <div id="guestCountWrap" class="grid grid-cols-2 gap-2">
-              <button type="button" data-count="1" class="count-btn py-1.5 rounded-lg text-[9px] font-semibold uppercase tracking-[0.15em] bg-[#E6E8E6] text-[#0A122A]">
-                1 Guest
-              </button>
-              <button type="button" data-count="2" class="count-btn py-1.5 rounded-lg text-[9px] font-semibold uppercase tracking-[0.15em] bg-[#E6E8E6]/20 text-[#E6E8E6]">
-                2 Guests (Max)
-              </button>
-            </div>
-
-            <textarea id="guestWish" rows="2" placeholder="Write your wishes for us..." class="w-full px-3 py-2 rounded-lg bg-[#E6E8E6] text-[#1B1B1B] placeholder-[#A8A9AD] text-[11px] outline-none resize-none"></textarea>
-
-            <button type="submit" class="w-full py-2.5 rounded-full bg-[#0A122A] text-[#E6E8E6] text-[10px] font-semibold tracking-[0.22em] uppercase hover:bg-[#1B1B1B] transition-colors">
-              Confirm &amp; Send
-            </button>
-          </form>
-
-          <!-- Wishes Wall -->
-          <div id="guestbookList" class="mt-3 max-h-24 overflow-y-auto space-y-1.5 pr-1"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLIDE 8: Full-Bleed Blended Thank You Finale -->
-    <section class="deck-slide overflow-hidden" data-slide="7">
-      <img id="thankYouBgImg" src="https://placehold.co/900x1400/24476C/E6E8E6?text=ALYA+%26+RADITYA" alt="Alya and Raditya" class="absolute inset-0 w-full h-full object-cover opacity-35" />
-      <div class="absolute inset-0 bg-gradient-to-t from-[#0A122A] via-[#0A122A]/55 to-[#0A122A]"></div>
-
-      <div class="relative z-10 text-center max-w-sm px-4">
-        <p class="text-[9px] tracking-[0.32em] uppercase text-[#A8A9AD] font-semibold">Arrived · Safely Landed in Forever</p>
-        <h2 class="font-serif-luxury text-5xl text-[#E6E8E6] mt-2">Thank You</h2>
-        <p class="text-[11.5px] text-[#E6E8E6]/85 mt-3 leading-relaxed">
-          We cannot wait to celebrate this unforgettable milestone together with you.
-        </p>
-        <div class="w-12 h-[1px] bg-[#A8A9AD] mx-auto my-5"></div>
-        <p id="finaleCouple" class="font-serif-luxury text-3xl text-[#E6E8E6]">Alya &amp; Raditya</p>
-        <p id="finaleDate" class="text-[9px] tracking-[0.26em] uppercase text-[#A8A9AD] mt-1">18.07.2026</p>
-      </div>
-    </section>
   </main>
 
-  <!-- Floating Vinyl Music Toggle (Bottom-Left) -->
-  <button id="musicBtn" type="button" aria-label="Toggle music" class="fixed bottom-4 left-4 z-40 w-11 h-11 rounded-full bg-[#E6E8E6] text-[#0A122A] shadow-xl flex items-center justify-center border-2 border-[#24476C]">
-    <svg id="musicVinylIcon" class="w-5 h-5 vinyl-spin vinyl-paused" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 13a3 3 0 1 1 3-3 3 3 0 0 1-3 3z"/>
-    </svg>
-  </button>
-
-  <!-- Lightbox Modal -->
-  <div id="lightboxModal" class="hidden fixed inset-0 z-70 bg-[#0A122A]/95 items-center justify-center p-4">
-    <button id="closeLightboxBtn" type="button" class="absolute top-5 right-5 text-[#E6E8E6] text-2xl font-light">&times;</button>
-    <img id="lightboxImg" src="" alt="Enlarged photo" class="max-h-[82vh] max-w-full rounded-xl object-contain shadow-2xl" />
-  </div>
-
   <script>
-    /**
-     * =========================================================================
-     * INVITATION_CONFIG — EDIT ALL CUSTOM CONTENT HERE
-     * =========================================================================
-     */
     const INVITATION_CONFIG = {
-      // Couple & Default Guest
-      brideName: "ALYA",
-      groomName: "RADITYA",
-      defaultGuest: "Valued Guest",
-
-      // Google Sheets Web App URL (paste your deployed Apps Script URL here)
-      // Leave "" to preview locally without blocking email access.
-      googleScriptUrl: "https://script.google.com/macros/s/AKfycbyvXRPyiUdi1zm0AyS6pkskZoERRrm_X60oEtYY_6NLAIBw2Nb2ekAK1pYpcPxaOqa8/exec",
-
-      // Date & Location
-      flightDateShort: "18.07.2026",
-      venueDateLabel: "Saturday, 18 July 2026",
-      countdownTarget: "2026-07-18T09:30:00+07:00",
-      destinationCity: "Jakarta, ID",
-      venueName: "Glasshouse — Cerita Rasa",
-      venueAddress: "Jl. Ampera Raya No. 145, Cilandak Timur, Jakarta Selatan",
-      googleMapsUrl: "https://maps.google.com/?q=Glasshouse+Cerita+Rasa+Jakarta",
-      googleCalendarUrl: "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Alya+%26+Raditya+Wedding&dates=20260718T023000Z/20260718T080000Z&location=Glasshouse+Cerita+Rasa+Jakarta",
-
-      // Background Music (direct MP3 URL; leaves empty for ambient chime fallback)
-      musicUrl: "",
-
-      // Our Story Milestones
-      story: [
-        { year: "2021", title: "First Encounter", desc: "A chance meeting over coffee that sparked endless conversation." },
-        { year: "2022", title: "First Journey", desc: "Our very first flight together exploring new horizons." },
-        { year: "2025", title: "The Proposal", desc: "Under the midnight sky, a quiet promise for a lifetime." },
-        { year: "2026", title: "Forever Begins", desc: "Ready to board our next chapter surrounded by loved ones." }
-      ],
-
-      // Timeline Schedule
-      timeline: [
-        { time: "09:30", title: "Guest Gathering", desc: "Arrival & boarding check-in" },
-        { time: "10:00", title: "Akad Nikah", desc: "Sacred ceremony & vows" },
-        { time: "12:00", title: "Reception", desc: "Luncheon & warm celebration" },
-        { time: "15:00", title: "End of Evening", desc: "Thank you for flying with us" }
-      ],
-
-      // Gallery Photos (swap with hosted URLs)
-      gallery: [
-        "https://placehold.co/600x800/24476C/E6E8E6?text=Photo+1",
-        "https://placehold.co/600x800/0A122A/E6E8E6?text=Photo+2",
-        "https://placehold.co/600x800/1B1B1B/E6E8E6?text=Photo+3",
-        "https://placehold.co/600x800/24476C/E6E8E6?text=Photo+4"
-      ],
-
-      // Thank You Finale Background Photo
-      thankYouPhoto: "https://placehold.co/900x1400/24476C/E6E8E6?text=ALYA+%26+RADITYA",
-
-      // Digital Gift / Token of Love
-      qrisUrl: "https://placehold.co/180x180/E6E8E6/0A122A?text=QRIS+CODE",
-      giftAccounts: [
-        { bank: "BCA", number: "1234567890", holder: "Alya Putri" },
-        { bank: "Mandiri", number: "0987654321", holder: "Raditya Pratama" }
-      ]
+      googleScriptUrl: "https://script.google.com/macros/s/AKfycbyvXRPyiUdi1zm0AyS6pkskZoERRrm_X60oEtYY_6NLAIBw2Nb2ekAK1pYpcPxaOqa8/exec"
     };
 
-    (() => {
-      // Populate static config fields
-      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
-      setTxt("coverBride", INVITATION_CONFIG.brideName);
-      setTxt("coverGroom", INVITATION_CONFIG.groomName);
-      setTxt("ticketBride", INVITATION_CONFIG.brideName);
-      setTxt("ticketGroom", INVITATION_CONFIG.groomName);
-      setTxt("ticketDate", INVITATION_CONFIG.flightDateShort);
-      setTxt("ticketCity", INVITATION_CONFIG.destinationCity);
-      setTxt("venueDateLabel", INVITATION_CONFIG.venueDateLabel);
-      setTxt("venueNameEl", INVITATION_CONFIG.venueName);
-      setTxt("venueAddressEl", INVITATION_CONFIG.venueAddress);
-      setTxt("finaleCouple", `${INVITATION_CONFIG.brideName} & ${INVITATION_CONFIG.groomName}`);
-      setTxt("finaleDate", INVITATION_CONFIG.flightDateShort);
+    const params = new URLSearchParams(window.location.search);
+    const tokenParam = (params.get("token") || "").trim();
+    const emailParam = (params.get("email") || "").trim();
 
-      const mapLink = document.getElementById("mapLinkBtn");
-      if (mapLink) mapLink.href = INVITATION_CONFIG.googleMapsUrl;
-      const calLink = document.getElementById("calLinkBtn");
-      if (calLink) calLink.href = INVITATION_CONFIG.googleCalendarUrl;
-      const bgImg = document.getElementById("thankYouBgImg");
-      if (bgImg) bgImg.src = INVITATION_CONFIG.thankYouPhoto;
-      const qrisImg = document.getElementById("qrisImage");
-      if (qrisImg) qrisImg.src = INVITATION_CONFIG.qrisUrl;
+    const guestDisplayName = document.getElementById("guestDisplayName");
+    const emailFieldGroup = document.getElementById("emailFieldGroup");
+    const emailInput = document.getElementById("emailInput");
+    const gateMessage = document.getElementById("gateMessage");
+    const openBtn = document.getElementById("openBtn");
+    const coverGate = document.getElementById("coverGate");
+    const invitationMain = document.getElementById("invitationMain");
+    const welcomeNote = document.getElementById("welcomeNote");
 
-      const musicSrc = document.getElementById("bgMusicSource");
-      if (musicSrc && INVITATION_CONFIG.musicUrl) musicSrc.src = INVITATION_CONFIG.musicUrl;
+    const rsvpForm = document.getElementById("rsvpForm");
+    const rsvpName = document.getElementById("rsvpName");
+    const rsvpAttendance = document.getElementById("rsvpAttendance");
+    const guestCountRow = document.getElementById("guestCountRow");
+    const rsvpCount = document.getElementById("rsvpCount");
+    const rsvpWish = document.getElementById("rsvpWish");
+    const rsvpSubmitBtn = document.getElementById("rsvpSubmitBtn");
+    const rsvpStatus = document.getElementById("rsvpStatus");
+    const wishesList = document.getElementById("wishesList");
 
-      // Toast & clipboard helpers
-      const toastBanner = document.getElementById("toastBanner");
-      let toastTimer = null;
-      function showToast(msg) {
-        if (!toastBanner) return;
-        toastBanner.textContent = msg;
-        toastBanner.classList.add("show");
-        if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toastBanner.classList.remove("show"), 2200);
-      }
-      function copyText(val) {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(val).then(() => showToast("Copied!")).catch(() => showToast(val));
-        } else {
-          showToast(val);
-        }
+    let verifiedGuest = null;
+
+    function setGateMessage(text, type) {
+      gateMessage.textContent = text || "";
+      gateMessage.className = type || "";
+    }
+
+    function unlockInvitation(guest) {
+      verifiedGuest = guest;
+      guestDisplayName.textContent = guest.name || "Valued Guest";
+      rsvpName.value = guest.name || "";
+      if (guest.status && guest.status.toLowerCase() === "declined") {
+        rsvpAttendance.value = "Declined";
+        guestCountRow.classList.add("hidden");
+      } else if (guest.guestCount >= 1) {
+        rsvpCount.value = String(Math.min(guest.guestCount, 2));
       }
 
-      // Ambient stardust particles
-      const stardustLayer = document.getElementById("stardustLayer");
-      if (stardustLayer) {
-        for (let i = 0; i < 18; i++) {
-          const dot = document.createElement("span");
-          dot.className = "stardust-dot";
-          const size = Math.random() * 2.5 + 1.2;
-          dot.style.width = `${size}px`;
-          dot.style.height = `${size}px`;
-          dot.style.left = `${Math.random() * 100}%`;
-          dot.style.animationDuration = `${Math.random() * 12 + 10}s`;
-          dot.style.animationDelay = `${Math.random() * 8}s`;
-          stardustLayer.appendChild(dot);
-        }
-      }
+      welcomeNote.textContent = "Welcome, " + (guest.name || "Valued Guest") + ". We are honored to have you with us.";
+      coverGate.style.display = "none";
+      invitationMain.style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      loadWishes();
+    }
 
-      /* 1. PERSONALIZED ?to= / ?email= / ?token= URL PARAMETERS */
-      const params = new URLSearchParams(window.location.search);
-      const rawTo = params.get("to");
-      const rawEmail = params.get("email");
-      const rawToken = params.get("token");
-      let verifiedGuestEmail = rawEmail ? rawEmail.trim().toLowerCase() : "";
-      let verifiedByToken = false;
-      let guestDisplay = rawTo && rawTo.trim() ? rawTo.trim() : INVITATION_CONFIG.defaultGuest;
-      const coverGuestEl = document.getElementById("coverGuestName");
-      const ticketPassengerEl = document.getElementById("ticketPassengerName");
-      const guestNameInput = document.getElementById("guestName");
-      const guestEmailInput = document.getElementById("guestEmailInput");
-      const emailGateBox = document.getElementById("emailGateBox");
-      const openingCover = document.getElementById("openingCover");
-      const openBtn = document.getElementById("openInvitationBtn");
-      const emailGateError = document.getElementById("emailGateError");
-      if (guestEmailInput && verifiedGuestEmail) guestEmailInput.value = verifiedGuestEmail;
-      if (coverGuestEl) coverGuestEl.textContent = guestDisplay;
-      if (ticketPassengerEl) ticketPassengerEl.textContent = guestDisplay;
-      if (guestNameInput && rawTo && rawTo.trim()) guestNameInput.value = guestDisplay;
+    async function verifyWithServer(queryObj) {
+      const qs = new URLSearchParams({ action: "verify", ...queryObj }).toString();
+      const res = await fetch(INVITATION_CONFIG.googleScriptUrl + "?" + qs);
+      return await res.json();
+    }
 
-      // Auto-verify unique ?token= link so guest doesn't need to type their email
-      if (rawToken && INVITATION_CONFIG.googleScriptUrl) {
-        if (emailGateBox) emailGateBox.classList.add("hidden");
-        fetch(`${INVITATION_CONFIG.googleScriptUrl}?action=verify&token=${encodeURIComponent(rawToken.trim())}`)
-          .then((r) => r.json())
-          .then((data) => {
-            if (data && data.ok) {
-              verifiedByToken = true;
-              verifiedGuestEmail = data.email || "";
-              guestDisplay = data.name || guestDisplay;
-              if (coverGuestEl) coverGuestEl.textContent = guestDisplay;
-              if (ticketPassengerEl) ticketPassengerEl.textContent = guestDisplay;
-              if (guestNameInput) guestNameInput.value = guestDisplay;
-              if (openBtn) openBtn.innerHTML = openBtn.innerHTML.replace("Verify &amp; Open Invitation", "Open Invitation");
-            } else {
-              if (emailGateBox) emailGateBox.classList.remove("hidden");
-              if (emailGateError) {
-                emailGateError.textContent = (data && data.error) || "Invalid invite link. Please enter your email.";
-                emailGateError.classList.remove("hidden");
-              }
-            }
-          })
-          .catch(() => {
-            if (emailGateBox) emailGateBox.classList.remove("hidden");
-          });
-      }
+    // 1. TOKEN FLOW: Hide email box completely & verify automatically
+    if (tokenParam) {
+      emailFieldGroup.classList.add("hidden");
+      openBtn.disabled = true;
+      openBtn.textContent = "Verifying...";
+      setGateMessage("Checking your personal invitation...", "");
 
-      /* 2. RENDER STORY, TIMELINE, GALLERY & GIFT ACCOUNTS */
-      const storyGrid = document.getElementById("storyGrid");
-      if (storyGrid) {
-        storyGrid.innerHTML = INVITATION_CONFIG.story.map((m) => `
-          <div class="rounded-xl bg-[#24476C]/35 border border-[#E6E8E6]/15 px-4 py-3">
-            <div class="flex items-center justify-between">
-              <span class="font-serif-luxury text-lg text-[#E6E8E6] font-semibold">${m.title}</span>
-              <span class="text-[9px] tracking-[0.2em] text-[#A8A9AD] font-semibold">${m.year}</span>
-            </div>
-            <p class="text-[10.5px] text-[#E6E8E6]/80 mt-0.5 leading-snug">${m.desc}</p>
-          </div>
-        `).join("");
-      }
-
-      const timelineList = document.getElementById("timelineList");
-      if (timelineList) {
-        timelineList.innerHTML = INVITATION_CONFIG.timeline.map((t) => `
-          <div class="relative rounded-xl bg-[#24476C]/30 border border-[#E6E8E6]/15 px-4 py-3">
-            <span class="w-2.5 h-2.5 rounded-full bg-[#E6E8E6] absolute -left-[29px] top-4 border-2 border-[#0A122A]"></span>
-            <div class="flex items-baseline justify-between gap-2">
-              <h3 class="font-serif-luxury text-xl text-[#E6E8E6]">${t.title}</h3>
-              <span class="text-[10px] font-semibold tracking-[0.14em] text-[#A8A9AD]">${t.time}</span>
-            </div>
-            <p class="text-[10px] text-[#E6E8E6]/75">${t.desc}</p>
-          </div>
-        `).join("");
-      }
-
-      const galleryTrack = document.getElementById("galleryTrack");
-      const galleryDots = document.getElementById("galleryDots");
-      const lightboxModal = document.getElementById("lightboxModal");
-      const lightboxImg = document.getElementById("lightboxImg");
-      if (galleryTrack && galleryDots) {
-        galleryTrack.innerHTML = INVITATION_CONFIG.gallery.map((src, i) => `
-          <div class="gallery-item" data-idx="${i}">
-            <img src="${src}" alt="Gallery photo ${i + 1}" />
-          </div>
-        `).join("");
-        galleryDots.innerHTML = INVITATION_CONFIG.gallery.map((_, i) => `
-          <span class="h-1.5 rounded-full transition-all duration-300 ${i === 0 ? "w-5 bg-[#E6E8E6]" : "w-1.5 bg-[#A8A9AD]/50"}"></span>
-        `).join("");
-
-        galleryTrack.querySelectorAll(".gallery-item").forEach((item) => {
-          item.addEventListener("click", () => {
-            const img = item.querySelector("img");
-            if (lightboxImg && lightboxModal && img) {
-              lightboxImg.src = img.src;
-              lightboxModal.classList.remove("hidden");
-              lightboxModal.classList.add("flex");
-            }
-          });
-        });
-
-        galleryTrack.addEventListener("scroll", () => {
-          const items = Array.from(galleryTrack.querySelectorAll(".gallery-item"));
-          const center = galleryTrack.scrollLeft + galleryTrack.clientWidth / 2;
-          let activeIdx = 0;
-          let bestDist = Infinity;
-          items.forEach((el, idx) => {
-            const dist = Math.abs(el.offsetLeft + el.clientWidth / 2 - center);
-            if (dist < bestDist) { bestDist = dist; activeIdx = idx; }
-          });
-          Array.from(galleryDots.children).forEach((dot, idx) => {
-            dot.className = `h-1.5 rounded-full transition-all duration-300 ${idx === activeIdx ? "w-5 bg-[#E6E8E6]" : "w-1.5 bg-[#A8A9AD]/50"}`;
-          });
-        });
-      }
-      const closeLightboxBtn = document.getElementById("closeLightboxBtn");
-      if (closeLightboxBtn && lightboxModal) {
-        closeLightboxBtn.addEventListener("click", () => {
-          lightboxModal.classList.add("hidden");
-          lightboxModal.classList.remove("flex");
-        });
-        lightboxModal.addEventListener("click", (e) => {
-          if (e.target === lightboxModal) {
-            lightboxModal.classList.add("hidden");
-            lightboxModal.classList.remove("flex");
+      verifyWithServer({ token: tokenParam })
+        .then((data) => {
+          if (data && data.ok && data.guest) {
+            verifiedGuest = data.guest;
+            guestDisplayName.textContent = data.guest.name || "Valued Guest";
+            setGateMessage("", "ok");
+            openBtn.disabled = false;
+            openBtn.innerHTML = "✈ Open Invitation";
+          } else {
+            // Invalid token -> show fallback email box
+            emailFieldGroup.classList.remove("hidden");
+            openBtn.disabled = false;
+            openBtn.innerHTML = "✈ Verify & Open Invitation";
+            setGateMessage((data && data.error) || "Invalid link. Please enter your email.", "error");
           }
+        })
+        .catch(() => {
+          emailFieldGroup.classList.remove("hidden");
+          openBtn.disabled = false;
+          openBtn.innerHTML = "✈ Verify & Open Invitation";
+          setGateMessage("Could not verify link. Please enter your email.", "error");
         });
+    } else if (emailParam) {
+      emailInput.value = emailParam;
+      setGateMessage("Tap below to verify your invitation.", "");
+    }
+
+    openBtn.addEventListener("click", async () => {
+      // Already verified via ?token=
+      if (verifiedGuest) {
+        unlockInvitation(verifiedGuest);
+        return;
       }
 
-      const giftAccountsList = document.getElementById("giftAccountsList");
-      if (giftAccountsList) {
-        giftAccountsList.innerHTML = INVITATION_CONFIG.giftAccounts.map((acc) => `
-          <div class="flex items-center justify-between bg-[#0A122A]/55 rounded-lg px-3 py-2 border border-[#E6E8E6]/15">
-            <div>
-              <p class="text-[8px] uppercase tracking-[0.2em] text-[#A8A9AD]">${acc.bank} · ${acc.holder}</p>
-              <p class="text-[12px] font-semibold tracking-wider text-[#E6E8E6]">${acc.number}</p>
-            </div>
-            <button type="button" data-copy="${acc.number}" class="copy-acc-btn px-2.5 py-1 rounded-md bg-[#E6E8E6] text-[#0A122A] text-[8px] font-semibold uppercase tracking-[0.14em]">
-              Copy
-            </button>
-          </div>
-        `).join("");
-        giftAccountsList.querySelectorAll(".copy-acc-btn").forEach((btn) => {
-          btn.addEventListener("click", () => copyText(btn.dataset.copy));
-        });
+      const email = emailInput.value.trim();
+      if (!email) {
+        setGateMessage("Please enter your invited email address.", "error");
+        return;
       }
 
-      /* 3. SCROLL-DRIVEN DECK PROGRESS & DOTS */
-      const deckContainer = document.getElementById("deckContainer");
-      const slides = Array.from(document.querySelectorAll(".deck-slide"));
-      const sideDots = document.getElementById("sideDots");
-      const progressFill = document.getElementById("flightProgressFill");
-      const progressPlane = document.getElementById("flightProgressPlane");
-      const slideCounterLabel = document.getElementById("slideCounterLabel");
+      openBtn.disabled = true;
+      setGateMessage("Verifying email...", "");
 
-      if (sideDots) {
-        sideDots.innerHTML = slides.map((_, i) => `
-          <span class="w-1.5 rounded-full transition-all duration-300 ${i === 0 ? "h-4 bg-[#E6E8E6]" : "h-1.5 bg-[#A8A9AD]/45"}"></span>
-        `).join("");
-      }
-
-      function updateDeckProgress() {
-        if (!deckContainer) return;
-        const maxScroll = Math.max(1, deckContainer.scrollHeight - deckContainer.clientHeight);
-        const pct = Math.min(100, Math.max(0, (deckContainer.scrollTop / maxScroll) * 100));
-        if (progressFill) progressFill.style.width = `${pct}%`;
-        if (progressPlane) progressPlane.style.left = `${pct}%`;
-
-        let activeIdx = 0;
-        let bestDist = Infinity;
-        slides.forEach((s, i) => {
-          const dist = Math.abs(s.offsetTop - deckContainer.scrollTop);
-          if (dist < bestDist) { bestDist = dist; activeIdx = i; }
-        });
-        slides.forEach((s, i) => s.classList.toggle("is-active", i === activeIdx));
-        if (slideCounterLabel) slideCounterLabel.textContent = `${activeIdx + 1} / ${slides.length}`;
-        if (sideDots) {
-          Array.from(sideDots.children).forEach((d, i) => {
-            d.className = `w-1.5 rounded-full transition-all duration-300 ${i === activeIdx ? "h-4 bg-[#E6E8E6]" : "h-1.5 bg-[#A8A9AD]/45"}`;
-          });
+      try {
+        const data = await verifyWithServer({ email });
+        if (data && data.ok && data.guest) {
+          unlockInvitation(data.guest);
+        } else {
+          setGateMessage((data && data.error) || "This email is not on our guest list.", "error");
         }
+      } catch (err) {
+        setGateMessage("Connection error. Please try again.", "error");
+      } finally {
+        openBtn.disabled = false;
       }
-      if (deckContainer) deckContainer.addEventListener("scroll", updateDeckProgress);
+    });
 
-      /* 4. LIVE COUNTDOWN */
-      const targetMs = new Date(INVITATION_CONFIG.countdownTarget).getTime();
-      function tickCountdown() {
-        const diff = Math.max(0, targetMs - Date.now());
-        const d = Math.floor(diff / 86400000);
-        const h = Math.floor((diff % 86400000) / 3600000);
-        const m = Math.floor((diff % 3600000) / 60000);
-        const s = Math.floor((diff % 60000) / 1000);
-        const pad = (n) => String(n).padStart(2, "0");
-        setTxt("cdDays", pad(d));
-        setTxt("cdHours", pad(h));
-        setTxt("cdMins", pad(m));
-        setTxt("cdSecs", pad(s));
+    rsvpAttendance.addEventListener("change", () => {
+      if (rsvpAttendance.value === "Declined") {
+        guestCountRow.classList.add("hidden");
+      } else {
+        guestCountRow.classList.remove("hidden");
       }
-      tickCountdown();
-      setInterval(tickCountdown, 1000);
+    });
 
-      /* 5. DIGITAL GIFT TOGGLES */
-      const toggleGiftBtn = document.getElementById("toggleGiftBtn");
-      const giftPanel = document.getElementById("giftPanel");
-      const giftArrow = document.getElementById("giftArrow");
-      if (toggleGiftBtn && giftPanel) {
-        toggleGiftBtn.addEventListener("click", () => {
-          giftPanel.classList.toggle("hidden");
-          if (giftArrow) giftArrow.style.transform = giftPanel.classList.contains("hidden") ? "" : "rotate(180deg)";
+    rsvpForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      rsvpSubmitBtn.disabled = true;
+      rsvpStatus.textContent = "Submitting your response...";
+
+      const payload = {
+        name: rsvpName.value.trim(),
+        email: verifiedGuest ? verifiedGuest.email : emailInput.value.trim(),
+        attendance: rsvpAttendance.value,
+        guestCount: rsvpAttendance.value === "Declined" ? 0 : Number(rsvpCount.value),
+        wish: rsvpWish.value.trim()
+      };
+
+      try {
+        await fetch(INVITATION_CONFIG.googleScriptUrl, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
         });
+        rsvpStatus.textContent = "Thank you! Your RSVP and wish have been recorded.";
+        rsvpWish.value = "";
+        setTimeout(loadWishes, 1200);
+      } catch (err) {
+        rsvpStatus.textContent = "Could not submit RSVP. Please try again.";
+      } finally {
+        rsvpSubmitBtn.disabled = false;
       }
-      const toggleQrisBtn = document.getElementById("toggleQrisBtn");
-      const qrisBox = document.getElementById("qrisBox");
-      if (toggleQrisBtn && qrisBox) {
-        toggleQrisBtn.addEventListener("click", () => qrisBox.classList.toggle("hidden"));
-      }
+    });
 
-      /* 6. RSVP & WISHES WALL (Max 2 Guests + Google Sheets Sync) */
-      const WISHES_KEY = "alya_raditya_wishes_v1";
-      function loadWishes() {
-        try { return JSON.parse(localStorage.getItem(WISHES_KEY) || "[]"); } catch (e) { return []; }
-      }
-      function saveWishes(list) {
-        try { localStorage.setItem(WISHES_KEY, JSON.stringify(list)); } catch (e) {}
-      }
-      function escapeHtml(str) {
-        return String(str).replace(/[&<>"']/g, (c) => ({
-          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-        }[c]));
-      }
-
-      let wishes = loadWishes();
-      const guestbookList = document.getElementById("guestbookList");
-      function renderWishes() {
-        if (!guestbookList) return;
-        guestbookList.innerHTML = wishes.map((item) => {
-          const badge = item.attend === "yes"
-            ? `${item.count} Guest${item.count > 1 ? "s" : ""}`
-            : "Declined";
-          return `
-            <div class="rounded-lg bg-[#0A122A]/45 border border-[#E6E8E6]/20 px-2.5 py-1.5 text-[10px]">
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-semibold text-[#E6E8E6]">${escapeHtml(item.name)}</span>
-                <span class="text-[8px] px-1.5 py-0.5 rounded-full bg-[#E6E8E6]/15 text-[#A8A9AD]">${badge}</span>
-              </div>
-              ${item.wish ? `<p class="text-[#E6E8E6]/85 mt-0.5 leading-snug">${escapeHtml(item.wish)}</p>` : ""}
-            </div>
-          `;
-        }).join("");
-      }
-      renderWishes();
-
-      if (INVITATION_CONFIG.googleScriptUrl) {
-        fetch(`${INVITATION_CONFIG.googleScriptUrl}?action=wishes`)
-          .then((r) => r.json())
-          .then((res) => {
-            if (res && res.ok && Array.isArray(res.wishes) && res.wishes.length > 0) {
-              wishes = res.wishes;
-              saveWishes(wishes);
-              renderWishes();
-            }
-          })
-          .catch(() => {});
-      }
-
-      let attendance = "yes";
-      let guestCount = 1;
-      const attendBtns = document.querySelectorAll(".attend-btn");
-      const countBtns = document.querySelectorAll(".count-btn");
-      const guestCountWrap = document.getElementById("guestCountWrap");
-
-      function syncRsvpButtons() {
-        attendBtns.forEach((btn) => {
-          const active = btn.dataset.attend === attendance;
-          btn.className = `attend-btn py-2 rounded-lg text-[9px] font-semibold tracking-[0.16em] uppercase ${active ? "bg-[#0A122A] text-[#E6E8E6]" : "bg-[#E6E8E6]/20 text-[#E6E8E6]"}`;
-        });
-        if (guestCountWrap) guestCountWrap.style.display = attendance === "yes" ? "grid" : "none";
-        countBtns.forEach((btn) => {
-          const active = Number(btn.dataset.count) === guestCount;
-          btn.className = `count-btn py-1.5 rounded-lg text-[9px] font-semibold uppercase tracking-[0.15em] ${active ? "bg-[#E6E8E6] text-[#0A122A]" : "bg-[#E6E8E6]/20 text-[#E6E8E6]"}`;
-        });
-      }
-      attendBtns.forEach((btn) => btn.addEventListener("click", () => { attendance = btn.dataset.attend; syncRsvpButtons(); }));
-      countBtns.forEach((btn) => btn.addEventListener("click", () => { guestCount = Math.min(2, Number(btn.dataset.count) || 1); syncRsvpButtons(); }));
-      syncRsvpButtons();
-
-      document.getElementById("rsvpForm").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const name = (document.getElementById("guestName").value || "").trim();
-        const wish = (document.getElementById("guestWish").value || "").trim();
-        if (!name) return;
-
-        const payload = {
-          name,
-          email: verifiedGuestEmail,
-          attend: attendance,
-          count: attendance === "yes" ? guestCount : 0,
-          wish
-        };
-
-        wishes.unshift(payload);
-        saveWishes(wishes);
-        renderWishes();
-
-        if (INVITATION_CONFIG.googleScriptUrl) {
-          try {
-            await fetch(INVITATION_CONFIG.googleScriptUrl, {
-              method: "POST",
-              mode: "no-cors",
-              headers: { "Content-Type": "text/plain;charset=utf-8" },
-              body: JSON.stringify(payload)
-            });
-          } catch (err) {}
-        }
-
-        e.target.reset();
-        if (guestNameInput && guestDisplay && guestDisplay !== INVITATION_CONFIG.defaultGuest) {
-          guestNameInput.value = guestDisplay;
-        }
-        attendance = "yes";
-        guestCount = 1;
-        syncRsvpButtons();
-        showToast("RSVP Confirmed!");
-      });
-
-      /* 7. BACKGROUND MUSIC (MP3 + Web Audio Chime Fallback) */
-      const bgMusic = document.getElementById("bgMusic");
-      const musicBtn = document.getElementById("musicBtn");
-      const musicVinylIcon = document.getElementById("musicVinylIcon");
-      let isPlaying = false;
-      let audioCtx = null;
-      let chimeTimer = null;
-
-      function playChimeNote() {
-        try {
-          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-          const notes = [261.63, 329.63, 392.0, 493.88, 392.0, 329.63];
-          const freq = notes[Math.floor(Math.random() * notes.length)];
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = "sine";
-          osc.frequency.value = freq;
-          gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.04, audioCtx.currentTime + 0.25);
-          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 2.2);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start();
-          osc.stop(audioCtx.currentTime + 2.3);
-        } catch (e) {}
-      }
-
-      function startMusic() {
-        isPlaying = true;
-        if (musicVinylIcon) musicVinylIcon.classList.remove("vinyl-paused");
-        if (INVITATION_CONFIG.musicUrl && bgMusic) {
-          bgMusic.play().catch(() => {});
-        } else if (!chimeTimer) {
-          playChimeNote();
-          chimeTimer = setInterval(playChimeNote, 2600);
-        }
-      }
-
-      function stopMusic() {
-        isPlaying = false;
-        if (musicVinylIcon) musicVinylIcon.classList.add("vinyl-paused");
-        if (bgMusic) bgMusic.pause();
-        if (chimeTimer) { clearInterval(chimeTimer); chimeTimer = null; }
-      }
-
-      if (musicBtn) {
-        musicBtn.addEventListener("click", () => { isPlaying ? stopMusic() : startMusic(); });
-      }
-
-      /* 8. OPENING COVER + EMAIL VERIFICATION GATE */
-      openBtn.addEventListener("click", async () => {
-        // Already verified via unique ?token= link — open immediately
-        if (verifiedByToken) {
-          openingCover.classList.add("is-open");
-          startMusic();
+    async function loadWishes() {
+      try {
+        const res = await fetch(INVITATION_CONFIG.googleScriptUrl + "?action=wishes");
+        const data = await res.json();
+        if (!data.ok || !data.wishes || data.wishes.length === 0) {
+          wishesList.textContent = "Be the first to leave a wish for Alya & Raditya!";
           return;
         }
+        wishesList.innerHTML = data.wishes.map((w) => {
+          const safeName = escapeHtml(w.name);
+          const safeBadge = escapeHtml(w.attendance || "");
+          const safeWish = escapeHtml(w.wish);
+          return (
+            '<div class="wish-item">' +
+              '<div class="wish-name">' + safeName +
+                (safeBadge ? '<span class="wish-badge">' + safeBadge + '</span>' : '') +
+              '</div>' +
+              '<div class="wish-text">' + safeWish + '</div>' +
+            '</div>'
+          );
+        }).join("");
+      } catch (err) {
+        wishesList.textContent = "Unable to load wishes right now.";
+      }
+    }
 
-        const enteredEmail = guestEmailInput ? guestEmailInput.value.trim().toLowerCase() : "";
-
-        if (INVITATION_CONFIG.googleScriptUrl) {
-          if (!enteredEmail) {
-            if (emailGateError) {
-              emailGateError.textContent = "Please enter the email address from your invitation.";
-              emailGateError.classList.remove("hidden");
-            }
-            return;
-          }
-          if (emailGateError) emailGateError.classList.add("hidden");
-          const prevText = openBtn.textContent;
-          openBtn.disabled = true;
-          openBtn.textContent = "Verifying...";
-
-          try {
-            const resp = await fetch(
-              `${INVITATION_CONFIG.googleScriptUrl}?action=verify&email=${encodeURIComponent(enteredEmail)}`
-            );
-            const data = await resp.json();
-            if (!data || !data.ok) {
-              if (emailGateError) {
-                emailGateError.textContent = (data && data.error) || "This email is not on our guest list.";
-                emailGateError.classList.remove("hidden");
-              }
-              openBtn.disabled = false;
-              openBtn.textContent = prevText;
-              return;
-            }
-            verifiedGuestEmail = data.email || enteredEmail;
-            guestDisplay = data.name || guestDisplay;
-            if (coverGuestEl) coverGuestEl.textContent = guestDisplay;
-            if (ticketPassengerEl) ticketPassengerEl.textContent = guestDisplay;
-            if (guestNameInput) guestNameInput.value = guestDisplay;
-          } catch (err) {
-            if (emailGateError) {
-              emailGateError.textContent = "Unable to verify right now. Please try again.";
-              emailGateError.classList.remove("hidden");
-            }
-            openBtn.disabled = false;
-            openBtn.textContent = prevText;
-            return;
-          }
-          openBtn.disabled = false;
-          openBtn.textContent = prevText;
-        } else if (enteredEmail) {
-          verifiedGuestEmail = enteredEmail;
-        }
-
-        openingCover.classList.add("is-open");
-        startMusic();
-      });
-    })();
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&")
+        .replace(/</g, "<")
+        .replace(/>/g, ">")
+        .replace(/"/g, """)
+        .replace(/'/g, "'");
+    }
   </script>
 </body>
 </html>
