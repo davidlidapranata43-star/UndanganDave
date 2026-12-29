@@ -737,6 +737,22 @@
       const openingCover = document.getElementById("openingCover");
       const openBtn = document.getElementById("openInvitationBtn");
 
+      const attendBtns = document.querySelectorAll(".attend-btn");
+      const countBtns = document.querySelectorAll(".count-btn");
+      const guestCountWrap = document.getElementById("guestCountWrap");
+
+      function syncRsvpButtons() {
+        attendBtns.forEach((btn) => {
+          const active = btn.dataset.attend === attendance;
+          btn.className = `attend-btn py-2 rounded-lg text-[9px] font-semibold tracking-[0.16em] uppercase ${active ? "bg-[#0A122A] text-[#E6E8E6]" : "bg-[#E6E8E6]/20 text-[#E6E8E6]"}`;
+        });
+        if (guestCountWrap) guestCountWrap.style.display = attendance === "yes" ? "grid" : "none";
+        countBtns.forEach((btn) => {
+          const active = Number(btn.dataset.count) === guestCount;
+          btn.className = `count-btn py-1.5 rounded-lg text-[9px] font-semibold uppercase tracking-[0.15em] ${active ? "bg-[#E6E8E6] text-[#0A122A]" : "bg-[#E6E8E6]/20 text-[#E6E8E6]"}`;
+        });
+      }
+
       function applyGuestIdentity(name, email, status, count) {
         if (name) {
           guestDisplay = name;
@@ -955,11 +971,11 @@
       }
       function escapeHtml(str) {
         return String(str).replace(/[&<>"']/g, (c) => ({
-          "&": "&amp;",
-          "<": "&lt;",
-          ">": "&gt;",
-          '"': "&quot;",
-          "'": "&#39;"
+          "&": "&",
+          "<": "<",
+          ">": ">",
+          '"': """,
+          "'": "'"
         }[c]));
       }
 
@@ -997,21 +1013,6 @@
           .catch(() => {});
       }
 
-      const attendBtns = document.querySelectorAll(".attend-btn");
-      const countBtns = document.querySelectorAll(".count-btn");
-      const guestCountWrap = document.getElementById("guestCountWrap");
-
-      function syncRsvpButtons() {
-        attendBtns.forEach((btn) => {
-          const active = btn.dataset.attend === attendance;
-          btn.className = `attend-btn py-2 rounded-lg text-[9px] font-semibold tracking-[0.16em] uppercase ${active ? "bg-[#0A122A] text-[#E6E8E6]" : "bg-[#E6E8E6]/20 text-[#E6E8E6]"}`;
-        });
-        if (guestCountWrap) guestCountWrap.style.display = attendance === "yes" ? "grid" : "none";
-        countBtns.forEach((btn) => {
-          const active = Number(btn.dataset.count) === guestCount;
-          btn.className = `count-btn py-1.5 rounded-lg text-[9px] font-semibold uppercase tracking-[0.15em] ${active ? "bg-[#E6E8E6] text-[#0A122A]" : "bg-[#E6E8E6]/20 text-[#E6E8E6]"}`;
-        });
-      }
       attendBtns.forEach((btn) => btn.addEventListener("click", () => { attendance = btn.dataset.attend; syncRsvpButtons(); }));
       countBtns.forEach((btn) => btn.addEventListener("click", () => { guestCount = Math.min(2, Number(btn.dataset.count) || 1); syncRsvpButtons(); }));
       syncRsvpButtons();
