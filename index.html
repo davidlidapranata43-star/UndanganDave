@@ -17,7 +17,7 @@
       --stardust: #E6E8E6;
     }
 
-    *, *::before, *::after { box-sizing: border-box; }
+    * { box-sizing: border-box; }
 
     html, body {
       margin: 0;
@@ -293,7 +293,7 @@
 
   <div id="sideDots" class="fixed right-2.5 top-1/2 -translate-y-1/2 z-30 flex flex-col gap-2 pointer-events-none" aria-hidden="true"></div>
 
-  <!-- Opening Cover (Token / Direct Link — No Email Gate) -->
+  <!-- Opening Cover with Guest Email Verification Gate -->
   <div id="openingCover">
     <div class="w-full max-w-sm">
       <div class="scallop-top"></div>
@@ -310,18 +310,34 @@
         <p class="text-[10px] text-[#1B1B1B]/80 mt-1">
           You are warmly invited to board our celebration.
         </p>
-        <p id="tokenStatusNote" class="text-[9px] text-[#24476C] mt-3 min-h-[14px]"></p>
+
+        <div id="emailGateBox" class="mt-4 text-left">
+          <label for="guestEmailInput" class="block text-[8px] font-semibold tracking-[0.22em] uppercase text-[#24476C] mb-1">
+            Invited Email Address
+          </label>
+          <input
+            id="guestEmailInput"
+            type="email"
+            placeholder="name@example.com"
+            class="w-full px-3.5 py-2.5 rounded-lg bg-[#FFFFFF] text-[#1B1B1B] placeholder-[#A8A9AD] border border-[#A8A9AD]/70 text-[12px] outline-none focus:border-[#24476C]"
+          />
+          <p id="emailGateError" class="hidden text-[9.5px] font-medium text-[#24476C] mt-1.5"></p>
+        </div>
 
         <button
           id="openInvitationBtn"
           type="button"
-          class="pulse-ring mt-3 w-full py-3.5 rounded-full bg-[#0A122A] text-[#E6E8E6] text-[10px] font-semibold tracking-[0.26em] uppercase hover:bg-[#24476C] transition-colors flex items-center justify-center gap-2"
+          class="pulse-ring mt-4 w-full py-3.5 rounded-full bg-[#0A122A] text-[#E6E8E6] text-[10px] font-semibold tracking-[0.26em] uppercase hover:bg-[#24476C] transition-colors flex items-center justify-center gap-2"
         >
           <svg class="w-4 h-4 rotate-90" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
           </svg>
-          Open Invitation
+          Verify & Open Invitation
         </button>
+
+        <p class="text-[8px] tracking-[0.14em] text-[#24476C]/80 mt-4">
+          Personalize link: <span class="font-semibold">?email=guest@example.com</span>
+        </p>
       </div>
       <div class="scallop-bottom"></div>
     </div>
@@ -393,6 +409,7 @@
           </div>
         </div>
         <div class="scallop-bottom"></div>
+
         <p class="text-center text-[8px] tracking-[0.26em] uppercase text-[#A8A9AD] mt-4 animate-bounce">
           Scroll to continue ↓
         </p>
@@ -445,7 +462,7 @@
               </svg>
               <span class="text-[9px] tracking-[0.22em] uppercase font-semibold">Destination</span>
             </div>
-            <h3 id="venueNameEl" class="font-serif-luxury text-2xl font-semibold text-[#0A122A] mt-1">Glasshouse – Cerita Rasa Nusantara</h3>
+            <h3 id="venueNameEl" class="font-serif-luxury text-2xl font-semibold text-[#0A122A] mt-1">Glasshouse — Cerita Rasa</h3>
             <p id="venueAddressEl" class="text-[10.5px] text-[#1B1B1B]/80 mt-0.5 leading-snug">
               Jl. Ampera Raya No. 145, Cilandak Timur, Jakarta Selatan
             </p>
@@ -470,6 +487,7 @@
           <p class="text-[9px] tracking-[0.28em] uppercase text-[#A8A9AD] font-semibold">Flight Schedule</p>
           <h2 class="font-serif-luxury text-4xl text-[#E6E8E6] mt-1">Timeline</h2>
         </div>
+
         <div class="relative pl-10">
           <div class="absolute left-3.5 top-2 bottom-2 border-l border-dashed border-[#A8A9AD]/60"></div>
           <svg class="timeline-plane w-4 h-4 text-[#E6E8E6] absolute left-[7px] rotate-180" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -490,6 +508,7 @@
           <p class="text-[11px] text-[#1B1B1B]/80 mt-3 leading-relaxed">
             Your presence means everything to us. Please wear whatever makes you feel comfortable and joyful. The palette below is simply optional inspiration.
           </p>
+
           <div class="flex items-center justify-center gap-3 mt-6">
             <div class="flex flex-col items-center gap-1">
               <span class="w-9 h-9 rounded-full bg-[#1B1B1B] border border-[#A8A9AD]/50"></span>
@@ -630,10 +649,10 @@
       venueDateLabel: "Saturday, 18 July 2026",
       countdownTarget: "2026-07-18T09:30:00+07:00",
       destinationCity: "Jakarta, ID",
-      venueName: "Glasshouse – Cerita Rasa Nusantara",
+      venueName: "Glasshouse — Cerita Rasa",
       venueAddress: "Jl. Ampera Raya No. 145, Cilandak Timur, Jakarta Selatan",
-      googleMapsUrl: "https://maps.google.com/?q=Glasshouse+Cerita+Rasa+Nusantara+Jakarta",
-      googleCalendarUrl: "https://calendar.google.com/calendar/render?action=TEMPLATE&text=David+%26+Efvlint+Wedding&dates=20260718T023000Z/20260718T080000Z&location=Glasshouse+Cerita+Rasa+Nusantara+Jakarta",
+      googleMapsUrl: "https://maps.google.com/?q=Glasshouse+Cerita+Rasa+Jakarta",
+      googleCalendarUrl: "https://calendar.google.com/calendar/render?action=TEMPLATE&text=David+%26+Efvlint+Wedding&dates=20260718T023000Z/20260718T080000Z&location=Glasshouse+Cerita+Rasa+Jakarta",
       musicUrl: "",
       story: [
         { year: "2021", title: "First Encounter", desc: "A chance meeting over coffee that sparked endless conversation." },
@@ -719,76 +738,51 @@
         }
       }
 
-      /* 1. TOKEN-FIRST PERSONALIZATION (Supports ?token= and ?to=) */
+      /* 1. PERSONALIZED ?to= / ?email= / ?token= URL PARAMETERS */
       const params = new URLSearchParams(window.location.search);
-      const rawToken = (params.get("token") || "").trim();
-      const rawTo = (params.get("to") || "").trim();
-
-      let guestEmail = "";
-      let guestToken = rawToken;
-      let guestDisplay = rawTo || INVITATION_CONFIG.defaultGuest;
-      let attendance = "yes";
-      let guestCount = 1;
-
+      const rawTo = params.get("to");
+      const rawEmail = params.get("email");
+      const rawToken = params.get("token") ? params.get("token").trim() : "";
+      let verifiedGuestEmail = rawEmail ? rawEmail.trim().toLowerCase() : "";
+      let verifiedByToken = false;
+      let guestDisplay = rawTo && rawTo.trim() ? rawTo.trim() : INVITATION_CONFIG.defaultGuest;
       const coverGuestEl = document.getElementById("coverGuestName");
       const ticketPassengerEl = document.getElementById("ticketPassengerName");
       const guestNameInput = document.getElementById("guestName");
-      const tokenStatusNote = document.getElementById("tokenStatusNote");
+      const guestEmailInput = document.getElementById("guestEmailInput");
+      const emailGateBox = document.getElementById("emailGateBox");
       const openingCover = document.getElementById("openingCover");
       const openBtn = document.getElementById("openInvitationBtn");
-
-      const attendBtns = document.querySelectorAll(".attend-btn");
-      const countBtns = document.querySelectorAll(".count-btn");
-      const guestCountWrap = document.getElementById("guestCountWrap");
-
-      function syncRsvpButtons() {
-        attendBtns.forEach((btn) => {
-          const active = btn.dataset.attend === attendance;
-          btn.className = `attend-btn py-2 rounded-lg text-[9px] font-semibold tracking-[0.16em] uppercase ${active ? "bg-[#0A122A] text-[#E6E8E6]" : "bg-[#E6E8E6]/20 text-[#E6E8E6]"}`;
-        });
-        if (guestCountWrap) guestCountWrap.style.display = attendance === "yes" ? "grid" : "none";
-        countBtns.forEach((btn) => {
-          const active = Number(btn.dataset.count) === guestCount;
-          btn.className = `count-btn py-1.5 rounded-lg text-[9px] font-semibold uppercase tracking-[0.15em] ${active ? "bg-[#E6E8E6] text-[#0A122A]" : "bg-[#E6E8E6]/20 text-[#E6E8E6]"}`;
-        });
-      }
-
-      function applyGuestIdentity(name, email, status, count) {
-        if (name) {
-          guestDisplay = name;
-          if (coverGuestEl) coverGuestEl.textContent = guestDisplay;
-          if (ticketPassengerEl) ticketPassengerEl.textContent = guestDisplay;
-          if (guestNameInput) guestNameInput.value = guestDisplay;
-        }
-        if (email) guestEmail = email;
-        const normalizedStatus = String(status || "").trim().toLowerCase();
-        if (normalizedStatus === "declined" || normalizedStatus === "no") {
-          attendance = "no";
-          guestCount = 0;
-        } else if (Number(count) >= 1) {
-          attendance = "yes";
-          guestCount = Math.min(2, Number(count));
-        }
-        syncRsvpButtons();
-      }
-
-      applyGuestIdentity(guestDisplay, "", "", 1);
+      const emailGateError = document.getElementById("emailGateError");
+      if (guestEmailInput && verifiedGuestEmail) guestEmailInput.value = verifiedGuestEmail;
+      if (coverGuestEl) coverGuestEl.textContent = guestDisplay;
+      if (ticketPassengerEl) ticketPassengerEl.textContent = guestDisplay;
+      if (guestNameInput && rawTo && rawTo.trim()) guestNameInput.value = guestDisplay;
 
       if (rawToken && INVITATION_CONFIG.googleScriptUrl) {
-        if (tokenStatusNote) tokenStatusNote.textContent = "Confirming your personal pass...";
+        if (emailGateBox) emailGateBox.classList.add("hidden");
         fetch(`${INVITATION_CONFIG.googleScriptUrl}?action=verify&token=${encodeURIComponent(rawToken)}`)
           .then((r) => r.json())
           .then((data) => {
             if (data && data.ok) {
               const g = data.guest || data;
-              applyGuestIdentity(g.name || guestDisplay, g.email || "", g.status || "", g.guestCount || 1);
-              if (tokenStatusNote) tokenStatusNote.textContent = "Personal invitation confirmed";
+              verifiedByToken = true;
+              verifiedGuestEmail = g.email || "";
+              guestDisplay = g.name || guestDisplay;
+              if (coverGuestEl) coverGuestEl.textContent = guestDisplay;
+              if (ticketPassengerEl) ticketPassengerEl.textContent = guestDisplay;
+              if (guestNameInput) guestNameInput.value = guestDisplay;
+              if (openBtn) openBtn.innerHTML = openBtn.innerHTML.replace("Verify & Open Invitation", "Open Invitation");
             } else {
-              if (tokenStatusNote) tokenStatusNote.textContent = rawTo ? "Guest pass ready" : "Opening general invitation";
+              if (emailGateBox) emailGateBox.classList.remove("hidden");
+              if (emailGateError) {
+                emailGateError.textContent = (data && data.error) || "Invalid invite link. Please enter your email.";
+                emailGateError.classList.remove("hidden");
+              }
             }
           })
           .catch(() => {
-            if (tokenStatusNote) tokenStatusNote.textContent = rawTo ? "Guest pass ready" : "Opening general invitation";
+            if (emailGateBox) emailGateBox.classList.remove("hidden");
           });
       }
 
@@ -961,7 +955,7 @@
         toggleQrisBtn.addEventListener("click", () => qrisBox.classList.toggle("hidden"));
       }
 
-      /* 6. RSVP & WISHES WALL */
+      /* 6. RSVP & WISHES WALL (Max 2 Guests + Google Sheets Sync) */
       const WISHES_KEY = "david_efvlint_wishes_v1";
       function loadWishes() {
         try { return JSON.parse(localStorage.getItem(WISHES_KEY) || "[]"); } catch (e) { return []; }
@@ -971,11 +965,7 @@
       }
       function escapeHtml(str) {
         return String(str).replace(/[&<>"']/g, (c) => ({
-          "&": "&",
-          "<": "<",
-          ">": ">",
-          '"': """,
-          "'": "'"
+          "&": "&", "<": "<", ">": ">", '"': """, "'": "'"
         }[c]));
       }
 
@@ -984,9 +974,9 @@
       function renderWishes() {
         if (!guestbookList) return;
         guestbookList.innerHTML = wishes.map((item) => {
-          const isDeclined = String(item.attendance || item.attend || "").toLowerCase() === "declined" || item.attend === "no";
-          const count = Number(item.guestCount || item.count || 1);
-          const badge = isDeclined ? "Declined" : `${count} Guest${count > 1 ? "s" : ""}`;
+          const isYes = item.attend === "yes" || String(item.attendance || "").toLowerCase() === "attending";
+          const count = Number(item.guestCount || item.count || 0);
+          const badge = isYes ? (count > 0 ? `${count} Guest${count > 1 ? "s" : ""}` : "Attending") : "Declined";
           return `
             <div class="rounded-lg bg-[#0A122A]/45 border border-[#E6E8E6]/20 px-2.5 py-1.5 text-[10px]">
               <div class="flex items-center justify-between gap-2">
@@ -1013,54 +1003,71 @@
           .catch(() => {});
       }
 
+      let attendance = "yes";
+      let guestCount = 1;
+      const attendBtns = document.querySelectorAll(".attend-btn");
+      const countBtns = document.querySelectorAll(".count-btn");
+      const guestCountWrap = document.getElementById("guestCountWrap");
+
+      function syncRsvpButtons() {
+        attendBtns.forEach((btn) => {
+          const active = btn.dataset.attend === attendance;
+          btn.className = `attend-btn py-2 rounded-lg text-[9px] font-semibold tracking-[0.16em] uppercase ${active ? "bg-[#0A122A] text-[#E6E8E6]" : "bg-[#E6E8E6]/20 text-[#E6E8E6]"}`;
+        });
+        if (guestCountWrap) guestCountWrap.style.display = attendance === "yes" ? "grid" : "none";
+        countBtns.forEach((btn) => {
+          const active = Number(btn.dataset.count) === guestCount;
+          btn.className = `count-btn py-1.5 rounded-lg text-[9px] font-semibold uppercase tracking-[0.15em] ${active ? "bg-[#E6E8E6] text-[#0A122A]" : "bg-[#E6E8E6]/20 text-[#E6E8E6]"}`;
+        });
+      }
       attendBtns.forEach((btn) => btn.addEventListener("click", () => { attendance = btn.dataset.attend; syncRsvpButtons(); }));
       countBtns.forEach((btn) => btn.addEventListener("click", () => { guestCount = Math.min(2, Number(btn.dataset.count) || 1); syncRsvpButtons(); }));
       syncRsvpButtons();
 
-      const rsvpForm = document.getElementById("rsvpForm");
-      if (rsvpForm) {
-        rsvpForm.addEventListener("submit", async (e) => {
-          e.preventDefault();
-          const name = (document.getElementById("guestName").value || "").trim();
-          const wish = (document.getElementById("guestWish").value || "").trim();
-          if (!name) return;
+      document.getElementById("rsvpForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const name = (document.getElementById("guestName").value || "").trim();
+        const wish = (document.getElementById("guestWish").value || "").trim();
+        if (!name) return;
 
-          const payload = {
-            name,
-            email: guestEmail,
-            token: guestToken,
-            attendance: attendance === "yes" ? "Attending" : "Declined",
-            guestCount: attendance === "yes" ? guestCount : 0,
-            wish
-          };
+        const finalCount = attendance === "yes" ? guestCount : 0;
+        const payload = {
+          name,
+          email: verifiedGuestEmail,
+          token: rawToken,
+          attendance: attendance === "yes" ? "Attending" : "Declined",
+          guestCount: finalCount,
+          attend: attendance,
+          count: finalCount,
+          wish
+        };
 
-          wishes.unshift(payload);
-          saveWishes(wishes);
-          renderWishes();
+        wishes.unshift(payload);
+        saveWishes(wishes);
+        renderWishes();
 
-          if (INVITATION_CONFIG.googleScriptUrl) {
-            try {
-              await fetch(INVITATION_CONFIG.googleScriptUrl, {
-                method: "POST",
-                mode: "no-cors",
-                headers: { "Content-Type": "text/plain;charset=utf-8" },
-                body: JSON.stringify(payload)
-              });
-            } catch (err) {}
-          }
+        if (INVITATION_CONFIG.googleScriptUrl) {
+          try {
+            await fetch(INVITATION_CONFIG.googleScriptUrl, {
+              method: "POST",
+              mode: "no-cors",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify(payload)
+            });
+          } catch (err) {}
+        }
 
-          e.target.reset();
-          if (guestNameInput && guestDisplay && guestDisplay !== INVITATION_CONFIG.defaultGuest) {
-            guestNameInput.value = guestDisplay;
-          }
-          attendance = "yes";
-          guestCount = 1;
-          syncRsvpButtons();
-          showToast("RSVP Confirmed!");
-        });
-      }
+        e.target.reset();
+        if (guestNameInput && guestDisplay && guestDisplay !== INVITATION_CONFIG.defaultGuest) {
+          guestNameInput.value = guestDisplay;
+        }
+        attendance = "yes";
+        guestCount = 1;
+        syncRsvpButtons();
+        showToast("RSVP Confirmed!");
+      });
 
-      /* 7. BACKGROUND MUSIC */
+      /* 7. BACKGROUND MUSIC (MP3 + Web Audio Chime Fallback) */
       const bgMusic = document.getElementById("bgMusic");
       const musicBtn = document.getElementById("musicBtn");
       const musicVinylIcon = document.getElementById("musicVinylIcon");
@@ -1109,13 +1116,67 @@
         musicBtn.addEventListener("click", () => { isPlaying ? stopMusic() : startMusic(); });
       }
 
-      /* 8. DIRECT TOKEN OPEN */
-      if (openBtn && openingCover) {
-        openBtn.addEventListener("click", () => {
+      /* 8. OPENING COVER + EMAIL VERIFICATION GATE */
+      openBtn.addEventListener("click", async () => {
+        if (verifiedByToken) {
           openingCover.classList.add("is-open");
           startMusic();
-        });
-      }
+          return;
+        }
+
+        const enteredEmail = guestEmailInput ? guestEmailInput.value.trim().toLowerCase() : "";
+
+        if (INVITATION_CONFIG.googleScriptUrl) {
+          if (!enteredEmail) {
+            if (emailGateError) {
+              emailGateError.textContent = "Please enter the email address from your invitation.";
+              emailGateError.classList.remove("hidden");
+            }
+            return;
+          }
+          if (emailGateError) emailGateError.classList.add("hidden");
+          const prevText = openBtn.textContent;
+          openBtn.disabled = true;
+          openBtn.textContent = "Verifying...";
+
+          try {
+            const resp = await fetch(
+              `${INVITATION_CONFIG.googleScriptUrl}?action=verify&email=${encodeURIComponent(enteredEmail)}`
+            );
+            const data = await resp.json();
+            if (!data || !data.ok) {
+              if (emailGateError) {
+                emailGateError.textContent = (data && data.error) || "This email is not on our guest list.";
+                emailGateError.classList.remove("hidden");
+              }
+              openBtn.disabled = false;
+              openBtn.textContent = prevText;
+              return;
+            }
+            const g = data.guest || data;
+            verifiedGuestEmail = g.email || enteredEmail;
+            guestDisplay = g.name || guestDisplay;
+            if (coverGuestEl) coverGuestEl.textContent = guestDisplay;
+            if (ticketPassengerEl) ticketPassengerEl.textContent = guestDisplay;
+            if (guestNameInput) guestNameInput.value = guestDisplay;
+          } catch (err) {
+            if (emailGateError) {
+              emailGateError.textContent = "Unable to verify right now. Please try again.";
+              emailGateError.classList.remove("hidden");
+            }
+            openBtn.disabled = false;
+            openBtn.textContent = prevText;
+            return;
+          }
+          openBtn.disabled = false;
+          openBtn.textContent = prevText;
+        } else if (enteredEmail) {
+          verifiedGuestEmail = enteredEmail;
+        }
+
+        openingCover.classList.add("is-open");
+        startMusic();
+      });
     })();
   </script>
 </body>
